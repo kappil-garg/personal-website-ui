@@ -1,5 +1,11 @@
 import { Injectable } from '@angular/core';
-import { HttpInterceptor, HttpRequest, HttpHandler, HttpEvent, HttpErrorResponse } from '@angular/common/http';
+import {
+  HttpInterceptor,
+  HttpRequest,
+  HttpHandler,
+  HttpEvent,
+  HttpErrorResponse,
+} from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { EnvironmentService } from '../services/environment.service';
@@ -9,11 +15,11 @@ type HttpRequestType = HttpRequest<unknown>;
 
 @Injectable()
 export class ErrorInterceptor implements HttpInterceptor {
-
   constructor(private environmentService: EnvironmentService) {}
 
   private isClientSideError(error: HttpErrorResponse): boolean {
-    const errorEventConstructor = (globalThis as { ErrorEvent?: new (...args: never[]) => unknown }).ErrorEvent;
+    const errorEventConstructor = (globalThis as { ErrorEvent?: new (...args: never[]) => unknown })
+      .ErrorEvent;
     return !!errorEventConstructor && error.error instanceof errorEventConstructor;
   }
 
@@ -93,7 +99,7 @@ export class ErrorInterceptor implements HttpInterceptor {
           statusText: error.statusText,
           error: error.error,
           message: errorMessage,
-          code: errorCode
+          code: errorCode,
         });
         // Parse Retry-After on 429 so components can show a countdown timer
         let retryAfterSeconds: number | undefined;
@@ -110,11 +116,10 @@ export class ErrorInterceptor implements HttpInterceptor {
           url: req.url,
           timestamp: new Date().toISOString(),
           retryAfterSeconds,
-          originalError: this.environmentService.isDebugModeEnabled ? error : undefined
+          originalError: this.environmentService.isDebugModeEnabled ? error : undefined,
         };
         return throwError(() => standardizedError);
-      })
+      }),
     );
   }
-
 }

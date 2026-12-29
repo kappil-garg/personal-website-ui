@@ -8,7 +8,6 @@ import { Injectable } from '@angular/core';
   providedIn: 'root',
 })
 export class IconService {
-
   private readonly navigationIconMap = new Map<string, string>([
     ['home', 'fas fa-home'],
     ['experience', 'fas fa-briefcase'],
@@ -22,12 +21,11 @@ export class IconService {
 
   /**
    * Get the FontAwesome icon class for a given navigation item ID
-   * 
+   *
    * @param id The navigation item ID
    * @returns The FontAwesome icon class, or a default circle icon if not found
    */
   getIconClass(id: string): string {
     return this.navigationIconMap.get(id) || 'fas fa-circle';
   }
-
 }

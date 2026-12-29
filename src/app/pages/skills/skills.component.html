@@ -5,8 +5,8 @@
       <div class="hero-content">
         <h1 class="hero-title">Technical Skills</h1>
         <p class="hero-subtitle">
-          A comprehensive overview of the technologies, tools, and frameworks I
-          work with to build modern, scalable applications.
+          A comprehensive overview of the technologies, tools, and frameworks I work with to build
+          modern, scalable applications.
         </p>
       </div>
     </div>
@@ -17,10 +17,7 @@
     <!-- Loading State -->
     @if (loading()) {
       <div class="loading-container">
-        <app-loading-spinner
-          message="Loading skills..."
-          size="large"
-        ></app-loading-spinner>
+        <app-loading-spinner message="Loading skills..." size="large"></app-loading-spinner>
       </div>
     }
 
@@ -43,10 +40,7 @@
           <div class="skill-category-section">
             <div class="category-header">
               <div class="category-icon-wrapper">
-                <i
-                  [class]="getCategoryIcon(skillCategory.categoryName)"
-                  aria-hidden="true"
-                ></i>
+                <i [class]="getCategoryIcon(skillCategory.categoryName)" aria-hidden="true"></i>
               </div>
               <h2 class="category-title">{{ skillCategory.categoryName }}</h2>
             </div>

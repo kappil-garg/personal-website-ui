@@ -1,4 +1,4 @@
-@use "../../../styles/variables.scss" as *;
+@use '../../../styles/variables.scss' as *;
 
 .blogs-section {
   min-height: 100vh;
@@ -8,24 +8,16 @@
 }
 
 .blogs-hero {
-  background: linear-gradient(
-    135deg,
-    var(--color-primary) 0%,
-    var(--color-teal-600) 100%
-  );
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-teal-600) 100%);
   color: white;
   padding: var(--space-16) 0;
   margin-bottom: var(--space-12);
   position: relative;
   z-index: 2;
 
-  :host-context([data-color-scheme="dark"]) &,
-  [data-color-scheme="dark"] & {
-    background: linear-gradient(
-      135deg,
-      var(--color-primary) 0%,
-      var(--color-teal-400) 100%
-    );
+  :host-context([data-color-scheme='dark']) &,
+  [data-color-scheme='dark'] & {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-teal-400) 100%);
     box-shadow: 0 4px 20px rgba(var(--color-primary-rgb), 0.2);
   }
 
@@ -80,8 +72,8 @@
   top: calc(var(--navbar-height) + var(--space-4));
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
 
-  :host-context([data-color-scheme="dark"]) &,
-  [data-color-scheme="dark"] & {
+  :host-context([data-color-scheme='dark']) &,
+  [data-color-scheme='dark'] & {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
@@ -182,8 +174,8 @@
       border-color: var(--color-primary);
     }
 
-    :host-context([data-color-scheme="dark"]) &,
-    [data-color-scheme="dark"] & {
+    :host-context([data-color-scheme='dark']) &,
+    [data-color-scheme='dark'] & {
       background: var(--color-surface);
       color: var(--color-text);
       border-color: var(--color-border);
@@ -232,8 +224,8 @@
       border-color: var(--color-primary);
     }
 
-    :host-context([data-color-scheme="dark"]) &,
-    [data-color-scheme="dark"] & {
+    :host-context([data-color-scheme='dark']) &,
+    [data-color-scheme='dark'] & {
       background-color: var(--color-surface);
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23aaa' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
       color: var(--color-text);
@@ -330,8 +322,8 @@
     box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.1);
   }
 
-  :host-context([data-color-scheme="dark"]) &,
-  [data-color-scheme="dark"] & {
+  :host-context([data-color-scheme='dark']) &,
+  [data-color-scheme='dark'] & {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
@@ -357,28 +349,20 @@
   .blog-image-placeholder {
     width: 100%;
     height: 200px;
-    background: linear-gradient(
-      135deg,
-      var(--color-primary) 0%,
-      var(--color-teal-600) 100%
-    );
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-teal-600) 100%);
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
     overflow: hidden;
 
-    :host-context([data-color-scheme="dark"]) &,
-    [data-color-scheme="dark"] & {
-      background: linear-gradient(
-        135deg,
-        var(--color-primary) 0%,
-        var(--color-teal-400) 100%
-      );
+    :host-context([data-color-scheme='dark']) &,
+    [data-color-scheme='dark'] & {
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-teal-400) 100%);
     }
 
     &::before {
-      content: "";
+      content: '';
       position: absolute;
       top: 0;
       left: 0;

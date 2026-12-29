@@ -2,11 +2,11 @@
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20Site-20B2AA?style=for-the-badge&logo=google-chrome&logoColor=white)](https://kappilgarg.dev)
 
-A modern, responsive personal portfolio website built with Angular 20, showcasing professional experience, projects, blogs, and skills.
+A modern, responsive personal portfolio website built with Angular 21, showcasing professional experience, projects, blogs, and skills.
 
 ## 🛠️ Technology Stack
 
-- **Frontend Framework**: Angular 20
+- **Frontend Framework**: Angular 21
 - **Language**: TypeScript
 - **Reactive Programming**: RxJS 7.8
 - **Styling**: SCSS with custom design system

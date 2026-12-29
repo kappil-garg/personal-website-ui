@@ -10,9 +10,8 @@ import { EnvironmentService } from '../shared/services/environment.service';
   providedIn: 'root',
 })
 export class EducationService {
-  
   private readonly API_BASE_URL = `${environment.apiUrl}/educations`;
-  
+
   private readonly CACHE_TTL_MS = 10 * 60 * 1000;
   private readonly REQUEST_TIMEOUT_MS = 15 * 1000;
 
@@ -49,16 +48,16 @@ export class EducationService {
     this.loadingSignal.set(true);
     return this.http.get<ApiResponse<Education[]>>(`${this.API_BASE_URL}`).pipe(
       timeout(this.REQUEST_TIMEOUT_MS),
-      map(response => {
+      map((response) => {
         const educations = response.data || [];
         const sortedEducations = educations.sort((a, b) => {
-          const dateA = (a.isCurrent || !a.endDate) ? a.startDate : a.endDate;
-          const dateB = (b.isCurrent || !b.endDate) ? b.startDate : b.endDate;
+          const dateA = a.isCurrent || !a.endDate ? a.startDate : a.endDate;
+          const dateB = b.isCurrent || !b.endDate ? b.startDate : b.endDate;
           if (!dateA && !dateB) return 0;
           if (!dateA) return 1;
           if (!dateB) return -1;
           const [monthA, yearA] = dateA.split('-').map(Number);
-          const [monthB, yearB] = dateB.split('-').map(Number);          
+          const [monthB, yearB] = dateB.split('-').map(Number);
           if (yearA !== yearB) {
             return yearB - yearA;
           }
@@ -70,15 +69,21 @@ export class EducationService {
         this.lastFetchedAt = Date.now();
         return sortedEducations;
       }),
-      catchError(error => {
+      catchError((error) => {
         const hasExistingData = this.educationsSignal().length > 0;
         if (error instanceof TimeoutError) {
-          this.environmentService.warn('Education request timed out after', this.REQUEST_TIMEOUT_MS, 'ms');
+          this.environmentService.warn(
+            'Education request timed out after',
+            this.REQUEST_TIMEOUT_MS,
+            'ms',
+          );
         } else {
           this.environmentService.warn('Error fetching educations:', error);
         }
         if (!hasExistingData) {
-          this.errorSignal.set('Education data is temporarily unavailable. Please try again later.');
+          this.errorSignal.set(
+            'Education data is temporarily unavailable. Please try again later.',
+          );
         } else {
           this.errorSignal.set(null);
         }
@@ -86,8 +91,7 @@ export class EducationService {
       }),
       finalize(() => {
         this.loadingSignal.set(false);
-      })
+      }),
     );
   }
-
 }

@@ -7,7 +7,6 @@ import { BlogService } from '../../services/blog.service';
 import { SeoService } from '../services/seo.service';
 
 export const blogDetailResolver: ResolveFn<BlogDetailResult> = (route) => {
-
   const slug = route.paramMap.get('slug');
   if (!slug) {
     return of({ blog: null, error: 'not_found' as const });
@@ -27,5 +26,4 @@ export const blogDetailResolver: ResolveFn<BlogDetailResult> = (route) => {
       return result;
     }),
   );
-
 };

@@ -1,4 +1,4 @@
-@use "../../../styles/breakpoints.scss" as *;
+@use '../../../styles/breakpoints.scss' as *;
 
 .footer {
   background: var(--color-surface);
@@ -10,7 +10,7 @@
   overflow: hidden;
 
   &::before {
-    content: "";
+    content: '';
     position: absolute;
     top: 0;
     left: 0;
@@ -135,7 +135,7 @@
   border: 1px solid rgba(var(--color-primary-rgb), 0.1);
 
   &::before {
-    content: "";
+    content: '';
     position: absolute;
     top: 0;
     left: -100%;
@@ -165,11 +165,7 @@
     }
 
     .built-by-name {
-      background: linear-gradient(
-        135deg,
-        var(--color-primary) 0%,
-        var(--color-primary-hover) 100%
-      );
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;

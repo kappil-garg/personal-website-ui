@@ -1,4 +1,4 @@
-@use "./animations.scss" as *;
+@use './animations.scss' as *;
 
 .animated-background {
   position: fixed;
@@ -109,8 +109,8 @@
   opacity: 0.6;
 }
 
-:host-context([data-color-scheme="dark"]) .shape,
-[data-color-scheme="dark"] .shape {
+:host-context([data-color-scheme='dark']) .shape,
+[data-color-scheme='dark'] .shape {
   background: linear-gradient(
     135deg,
     rgba(var(--color-teal-500-rgb), 0.15),
@@ -119,8 +119,8 @@
   opacity: 0.3;
 }
 
-:host-context([data-color-scheme="dark"]) .gradient-overlay,
-[data-color-scheme="dark"] .gradient-overlay {
+:host-context([data-color-scheme='dark']) .gradient-overlay,
+[data-color-scheme='dark'] .gradient-overlay {
   background: linear-gradient(
     135deg,
     rgba(var(--color-teal-500-rgb), 0.03) 0%,

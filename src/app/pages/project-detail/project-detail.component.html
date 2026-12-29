@@ -36,11 +36,8 @@
         <div class="project-meta">
           @if (project()!.startDate || project()!.endDate) {
             <span class="project-duration">
-              {{ formatMonthYear(project()!.startDate) || "N/A" }} -
-              {{
-                formatMonthYear(project()!.endDate) ||
-                  (project()!.isActive ? "Present" : "N/A")
-              }}
+              {{ formatMonthYear(project()!.startDate) || 'N/A' }} -
+              {{ formatMonthYear(project()!.endDate) || (project()!.isActive ? 'Present' : 'N/A') }}
             </span>
           }
         </div>
@@ -111,14 +108,9 @@
         @if (project()!.githubLinks && project()!.githubLinks!.length > 0) {
           <div class="project-links">
             @for (link of project()!.githubLinks!; track $index) {
-              <a
-                [href]="link.url"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="github-link"
-              >
+              <a [href]="link.url" target="_blank" rel="noopener noreferrer" class="github-link">
                 <i class="fab fa-github" aria-hidden="true"></i>
-                {{ link.label || "View on GitHub" }}
+                {{ link.label || 'View on GitHub' }}
               </a>
             }
           </div>

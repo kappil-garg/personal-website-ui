@@ -1,4 +1,4 @@
-@use "../../../styles/variables.scss" as *;
+@use '../../../styles/variables.scss' as *;
 
 .skills-section {
   min-height: 100vh;
@@ -8,24 +8,16 @@
 }
 
 .skills-hero {
-  background: linear-gradient(
-    135deg,
-    var(--color-primary) 0%,
-    var(--color-teal-600) 100%
-  );
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-teal-600) 100%);
   color: white;
   padding: var(--space-16) 0;
   margin-bottom: var(--space-12);
   position: relative;
   z-index: 2;
 
-  :host-context([data-color-scheme="dark"]) &,
-  [data-color-scheme="dark"] & {
-    background: linear-gradient(
-      135deg,
-      var(--color-primary) 0%,
-      var(--color-teal-400) 100%
-    );
+  :host-context([data-color-scheme='dark']) &,
+  [data-color-scheme='dark'] & {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-teal-400) 100%);
     box-shadow: 0 4px 20px rgba(var(--color-primary-rgb), 0.2);
   }
 
@@ -85,7 +77,7 @@
   overflow: hidden;
 
   &::before {
-    content: "";
+    content: '';
     position: absolute;
     top: 0;
     left: 0;
@@ -102,8 +94,8 @@
     transition: transform var(--duration-normal) var(--ease-standard);
   }
 
-  :host-context([data-color-scheme="dark"]) &,
-  [data-color-scheme="dark"] & {
+  :host-context([data-color-scheme='dark']) &,
+  [data-color-scheme='dark'] & {
     background: var(--color-surface);
     border-color: var(--color-border);
     box-shadow:
@@ -117,8 +109,8 @@
       0 12px 32px rgba(0, 0, 0, 0.12),
       0 0 0 1px rgba(var(--color-primary-rgb), 0.15);
 
-    :host-context([data-color-scheme="dark"]) &,
-    [data-color-scheme="dark"] & {
+    :host-context([data-color-scheme='dark']) &,
+    [data-color-scheme='dark'] & {
       box-shadow:
         0 12px 40px rgba(0, 0, 0, 0.5),
         0 0 0 1px rgba(var(--color-primary-rgb), 0.2);
@@ -185,22 +177,18 @@
   overflow: hidden;
 
   &::before {
-    content: "";
+    content: '';
     position: absolute;
     top: -50%;
     left: -50%;
     width: 200%;
     height: 200%;
-    background: radial-gradient(
-      circle,
-      rgba(255, 255, 255, 0.3) 0%,
-      transparent 70%
-    );
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
     animation: iconShine 3s ease-in-out infinite;
   }
 
-  :host-context([data-color-scheme="dark"]) &,
-  [data-color-scheme="dark"] & {
+  :host-context([data-color-scheme='dark']) &,
+  [data-color-scheme='dark'] & {
     background: linear-gradient(
       135deg,
       var(--color-primary) 0%,
@@ -263,8 +251,8 @@
   transition: all var(--duration-normal) var(--ease-standard);
   letter-spacing: -0.3px;
 
-  :host-context([data-color-scheme="dark"]) &,
-  [data-color-scheme="dark"] & {
+  :host-context([data-color-scheme='dark']) &,
+  [data-color-scheme='dark'] & {
     background: linear-gradient(
       135deg,
       var(--color-primary) 0%,
@@ -307,11 +295,7 @@
 .skill-item {
   position: relative;
   padding: var(--space-3) var(--space-4);
-  background: linear-gradient(
-    135deg,
-    var(--color-gray-100) 0%,
-    var(--color-gray-200) 100%
-  );
+  background: linear-gradient(135deg, var(--color-gray-100) 0%, var(--color-gray-200) 100%);
   border: 2px solid var(--color-border);
   border-radius: var(--radius-base);
   transition: all var(--duration-normal) var(--ease-standard);
@@ -319,44 +303,31 @@
   overflow: hidden;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 
-  :host-context([data-color-scheme="dark"]) &,
-  [data-color-scheme="dark"] & {
-    background: linear-gradient(
-      135deg,
-      var(--color-gray-800) 0%,
-      var(--color-gray-900) 100%
-    );
+  :host-context([data-color-scheme='dark']) &,
+  [data-color-scheme='dark'] & {
+    background: linear-gradient(135deg, var(--color-gray-800) 0%, var(--color-gray-900) 100%);
     border-color: var(--color-border);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
   }
 
   &::before {
-    content: "";
+    content: '';
     position: absolute;
     top: 0;
     left: -100%;
     width: 100%;
     height: 100%;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(255, 255, 255, 0.3),
-      transparent
-    );
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
     transition: left 0.6s var(--ease-standard);
   }
 
   &::after {
-    content: "";
+    content: '';
     position: absolute;
     inset: 0;
     border-radius: var(--radius-base);
     padding: 2px;
-    background: linear-gradient(
-      135deg,
-      var(--color-primary) 0%,
-      var(--color-teal-600) 100%
-    );
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-teal-600) 100%);
     -webkit-mask:
       linear-gradient(#fff 0 0) content-box,
       linear-gradient(#fff 0 0);
@@ -369,22 +340,14 @@
   &:hover {
     transform: translateY(-4px) scale(1.03);
     border-color: var(--color-primary);
-    background: linear-gradient(
-      135deg,
-      var(--color-primary) 0%,
-      var(--color-teal-600) 100%
-    );
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-teal-600) 100%);
     box-shadow:
       0 8px 24px rgba(var(--color-primary-rgb), 0.35),
       0 0 0 4px rgba(var(--color-primary-rgb), 0.1);
 
-    :host-context([data-color-scheme="dark"]) &,
-    [data-color-scheme="dark"] & {
-      background: linear-gradient(
-        135deg,
-        var(--color-primary) 0%,
-        var(--color-teal-400) 100%
-      );
+    :host-context([data-color-scheme='dark']) &,
+    [data-color-scheme='dark'] & {
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-teal-400) 100%);
       box-shadow:
         0 8px 28px rgba(var(--color-primary-rgb), 0.45),
         0 0 0 4px rgba(var(--color-primary-rgb), 0.15);

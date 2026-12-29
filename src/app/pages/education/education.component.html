@@ -5,8 +5,8 @@
       <div class="hero-content">
         <h1 class="hero-title">Education & Certifications</h1>
         <p class="hero-subtitle">
-          My academic journey, professional degrees, and continuous learning
-          through certifications and professional development.
+          My academic journey, professional degrees, and continuous learning through certifications
+          and professional development.
         </p>
       </div>
     </div>
@@ -65,7 +65,7 @@
     }
 
     <!-- Professional Degrees Tab Content -->
-    @if (!isLoading() && !hasError() && activeTab() === "degrees") {
+    @if (!isLoading() && !hasError() && activeTab() === 'degrees') {
       @if (educations().length > 0) {
         <div class="section-container">
           <div class="section-header">
@@ -73,17 +73,11 @@
               <i class="fas fa-graduation-cap" aria-hidden="true"></i>
               Professional Degrees
             </h2>
-            <p class="section-subtitle">
-              My academic qualifications and professional degrees
-            </p>
+            <p class="section-subtitle">My academic qualifications and professional degrees</p>
           </div>
 
           <div class="education-timeline">
-            @for (
-              education of educations();
-              track education.id;
-              let i = $index
-            ) {
+            @for (education of educations(); track education.id; let i = $index) {
               <div
                 class="timeline-item"
                 [attr.data-index]="i"
@@ -104,17 +98,12 @@
                   <!-- Card Header -->
                   <div class="card-header">
                     <div class="institution-info">
-                      @if (
-                        education.institutionLogo &&
-                        !hasEducationLogoFailed(education.id!)
-                      ) {
+                      @if (education.institutionLogo && !hasEducationLogoFailed(education.id!)) {
                         <div class="institution-logo">
                           <img
                             [src]="education.institutionLogo"
                             [alt]="education.institutionName + ' logo'"
-                            (error)="
-                              onEducationLogoError(education.id!, $event)
-                            "
+                            (error)="onEducationLogoError(education.id!, $event)"
                           />
                         </div>
                       } @else {
@@ -148,10 +137,7 @@
                         </h5>
                         @if (education.location) {
                           <p class="location">
-                            <i
-                              class="fas fa-map-marker-alt"
-                              aria-hidden="true"
-                            ></i>
+                            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
                             {{ education.location }}
                           </p>
                         }
@@ -159,11 +145,7 @@
                     </div>
                     <div class="date-range">
                       <span class="duration">{{
-                        getDuration(
-                          education.startDate,
-                          education.endDate,
-                          education.isCurrent
-                        )
+                        getDuration(education.startDate, education.endDate, education.isCurrent)
                       }}</span>
                       @if (education.isCurrent) {
                         <span class="current-badge">Current</span>
@@ -194,7 +176,7 @@
     }
 
     <!-- Certifications Tab Content -->
-    @if (!isLoading() && !hasError() && activeTab() === "certifications") {
+    @if (!isLoading() && !hasError() && activeTab() === 'certifications') {
       @if (certifications().length > 0) {
         <div class="section-container">
           <div class="section-header">
@@ -203,8 +185,8 @@
               Certifications & Courses
             </h2>
             <p class="section-subtitle">
-              Industry certifications, online courses, and professional
-              development programs I've completed
+              Industry certifications, online courses, and professional development programs I've
+              completed
             </p>
           </div>
 
@@ -222,17 +204,13 @@
                         <img
                           [src]="certification.organizationLogo"
                           [alt]="certification.issuingOrganization + ' logo'"
-                          (error)="
-                            onCertificationLogoError(certification.id, $event)
-                          "
+                          (error)="onCertificationLogoError(certification.id, $event)"
                         />
                       </div>
                     } @else {
                       <div class="organization-logo-placeholder">
                         <span class="organization-initial">{{
-                          getOrganizationInitial(
-                            certification.issuingOrganization
-                          )
+                          getOrganizationInitial(certification.issuingOrganization)
                         }}</span>
                       </div>
                     }
@@ -303,20 +281,14 @@
             <i class="fas fa-certificate" aria-hidden="true"></i>
           </div>
           <h3>No Certifications or Courses Found</h3>
-          <p>
-            Certification and course information will be displayed here once
-            available.
-          </p>
+          <p>Certification and course information will be displayed here once available.</p>
         </div>
       }
     }
 
     <!-- Empty State (when both are empty) -->
     @if (
-      !isLoading() &&
-      !hasError() &&
-      educations().length === 0 &&
-      certifications().length === 0
+      !isLoading() && !hasError() && educations().length === 0 && certifications().length === 0
     ) {
       <div class="empty-state">
         <div class="empty-icon">
@@ -324,8 +296,7 @@
         </div>
         <h3>No Education or Certifications Found</h3>
         <p>
-          Education, certification, and course information will be displayed
-          here once available.
+          Education, certification, and course information will be displayed here once available.
         </p>
       </div>
     }

@@ -1,12 +1,10 @@
-@use "./breakpoints.scss" as *;
+@use './breakpoints.scss' as *;
 
 @layer components;
 
 .hero-container {
   margin-top: var(--hero-top-spacing-mobile);
-  min-height: calc(
-    100vh - var(--navbar-height) - var(--hero-top-spacing-mobile)
-  );
+  min-height: calc(100vh - var(--navbar-height) - var(--hero-top-spacing-mobile));
   display: flex;
   align-items: center;
   justify-content: center;

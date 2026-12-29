@@ -18,7 +18,7 @@ export interface Blog {
 export enum BlogStatus {
   DRAFT = 'DRAFT',
   PUBLISHED = 'PUBLISHED',
-  ARCHIVED = 'ARCHIVED'
+  ARCHIVED = 'ARCHIVED',
 }
 
 export enum BlogCategory {
@@ -26,7 +26,7 @@ export enum BlogCategory {
   AI_AND_ENGINEERING = 'AI_AND_ENGINEERING',
   CAREER_AND_GROWTH = 'CAREER_AND_GROWTH',
   LEARNING_AND_FUNDAMENTALS = 'LEARNING_AND_FUNDAMENTALS',
-  PERSONAL = 'PERSONAL'
+  PERSONAL = 'PERSONAL',
 }
 
 export interface BlogFilters {

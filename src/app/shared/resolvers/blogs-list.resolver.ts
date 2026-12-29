@@ -8,12 +8,11 @@ import { BlogService } from '../../services/blog.service';
 import { SeoService } from '../services/seo.service';
 
 export const blogsListResolver: ResolveFn<Blog[]> = () => {
-
   const seoService = inject(SeoService);
   const platformId = inject(PLATFORM_ID);
   const blogService = inject(BlogService);
   const isServer = isPlatformServer(platformId);
-  
+
   // If data is already loaded and cache is fresh, return it immediately
   seoService.setBlogsListingMetaTags();
   if (blogService.hasFullListLoaded && blogService.isCacheFresh()) {
@@ -25,16 +24,15 @@ export const blogsListResolver: ResolveFn<Blog[]> = () => {
     return blogService.fetchBlogs().pipe(
       catchError(() => {
         return of([]);
-      })
+      }),
     );
   }
-  
+
   // If data is already loaded, return it immediately
   if (blogService.hasFullListLoaded) {
     return of(blogService.blogs());
   }
-  
+
   // No data at all, return empty array, component will handle loading
   return of([]);
-
 };

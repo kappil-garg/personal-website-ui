@@ -14,10 +14,9 @@ export interface Environment {
 }
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class EnvironmentService {
-
   private readonly environment: Environment = environment;
 
   constructor() {
@@ -100,5 +99,4 @@ export class EnvironmentService {
   warn(message: string, ...args: unknown[]): void {
     this.logWarn(message, ...args);
   }
-  
 }

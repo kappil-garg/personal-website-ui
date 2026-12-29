@@ -1,5 +1,5 @@
 import { Component, computed, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { Router } from '@angular/router';
 import { PortfolioService } from '../../services/portfolio.service';
 import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner/loading-spinner.component';
@@ -8,17 +8,12 @@ import { ErrorStateComponent } from '../../shared/components/error-state/error-s
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [
-    CommonModule,
-    LoadingSpinnerComponent,
-    ErrorStateComponent,
-  ],
+  imports: [LoadingSpinnerComponent, ErrorStateComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomeComponent implements OnInit {
-
   private router = inject(Router);
   public portfolioService = inject(PortfolioService);
 
@@ -43,5 +38,4 @@ export class HomeComponent implements OnInit {
   retryLoadPersonalInfo(): void {
     this.portfolioService.loadPersonalInfo({ forceRefresh: true }).subscribe();
   }
-  
 }

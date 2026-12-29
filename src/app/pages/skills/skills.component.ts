@@ -1,5 +1,13 @@
-import { Component, OnInit, computed, inject, ChangeDetectionStrategy, ChangeDetectorRef, DestroyRef } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import {
+  Component,
+  OnInit,
+  computed,
+  inject,
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  DestroyRef,
+} from '@angular/core';
+
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { SkillService } from '../../services/skill.service';
 import { SkillCategoryConfigService } from '../../services/skill-category-config.service';
@@ -11,17 +19,12 @@ import { EnvironmentService } from '../../shared/services/environment.service';
 @Component({
   selector: 'app-skills',
   standalone: true,
-  imports: [
-    CommonModule,
-    LoadingSpinnerComponent,
-    ErrorStateComponent,
-  ],
+  imports: [LoadingSpinnerComponent, ErrorStateComponent],
   templateUrl: './skills.component.html',
   styleUrl: './skills.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SkillsComponent implements OnInit {
-
   private destroyRef = inject(DestroyRef);
   private cdr = inject(ChangeDetectorRef);
   private seoService = inject(SeoService);
@@ -36,7 +39,11 @@ export class SkillsComponent implements OnInit {
 
   ngOnInit(): void {
     this.seoService.setSkillsMetaTags();
-    if (!this.skillService.hasDataLoaded && !this.skillService.loading() && !this.skillService.error()) {
+    if (
+      !this.skillService.hasDataLoaded &&
+      !this.skillService.loading() &&
+      !this.skillService.error()
+    ) {
       this.loadSkills();
     } else {
       this.cdr.markForCheck();
@@ -44,27 +51,28 @@ export class SkillsComponent implements OnInit {
   }
 
   private loadSkills(): void {
-    this.skillService.fetchSkills().pipe(
-      takeUntilDestroyed(this.destroyRef)
-    ).subscribe({
-      next: () => {
-        this.cdr.markForCheck();
-      }
-    });
+    this.skillService
+      .fetchSkills()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          this.cdr.markForCheck();
+        },
+      });
   }
 
   retryLoadSkills(): void {
-    this.skillService.fetchSkills({ forceRefresh: true }).pipe(
-      takeUntilDestroyed(this.destroyRef)
-    ).subscribe({
-      next: () => {
-        this.cdr.markForCheck();
-      }
-    });
+    this.skillService
+      .fetchSkills({ forceRefresh: true })
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          this.cdr.markForCheck();
+        },
+      });
   }
 
   getCategoryIcon(categoryName: string): string {
     return this.skillCategoryConfigService.getCategoryIcon(categoryName);
   }
-
 }

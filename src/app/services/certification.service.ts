@@ -10,9 +10,8 @@ import { EnvironmentService } from '../shared/services/environment.service';
   providedIn: 'root',
 })
 export class CertificationService {
-  
   private readonly API_BASE_URL = `${environment.apiUrl}/certifications`;
-  
+
   private readonly CACHE_TTL_MS = 10 * 60 * 1000;
   private readonly REQUEST_TIMEOUT_MS = 15 * 1000;
 
@@ -48,7 +47,7 @@ export class CertificationService {
     this.loadingSignal.set(true);
     return this.http.get<ApiResponse<Certification[]>>(`${this.API_BASE_URL}`).pipe(
       timeout(this.REQUEST_TIMEOUT_MS),
-      map(response => {
+      map((response) => {
         const certifications = response.data || [];
         const sortedCertifications = certifications.sort((a, b) => {
           const dateA = a.issueDate;
@@ -69,15 +68,21 @@ export class CertificationService {
         this.lastFetchedAt = Date.now();
         return sortedCertifications;
       }),
-      catchError(error => {
+      catchError((error) => {
         const hasExistingData = this.certificationsSignal().length > 0;
         if (error instanceof TimeoutError) {
-          this.environmentService.warn('Certification request timed out after', this.REQUEST_TIMEOUT_MS, 'ms');
+          this.environmentService.warn(
+            'Certification request timed out after',
+            this.REQUEST_TIMEOUT_MS,
+            'ms',
+          );
         } else {
           this.environmentService.warn('Error fetching certifications:', error);
         }
         if (!hasExistingData) {
-          this.errorSignal.set('Certification data is temporarily unavailable. Please try again later.');
+          this.errorSignal.set(
+            'Certification data is temporarily unavailable. Please try again later.',
+          );
         } else {
           this.errorSignal.set(null);
         }
@@ -85,8 +90,7 @@ export class CertificationService {
       }),
       finalize(() => {
         this.loadingSignal.set(false);
-      })
+      }),
     );
   }
-
 }
