@@ -1,5 +1,17 @@
-import { Component, OnInit, signal, computed, ChangeDetectionStrategy, inject, OnDestroy, DestroyRef, SecurityContext, PLATFORM_ID, HostListener } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import {
+  Component,
+  OnInit,
+  signal,
+  computed,
+  ChangeDetectionStrategy,
+  inject,
+  OnDestroy,
+  DestroyRef,
+  SecurityContext,
+  PLATFORM_ID,
+  HostListener,
+} from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { RouterModule, ActivatedRoute, Router } from '@angular/router';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { Observable, map, Subscription, catchError, finalize } from 'rxjs';
@@ -22,18 +34,12 @@ const CHATHEAD_ICON = 'assets/icons/blogs-q-a.png';
 @Component({
   selector: 'app-blog-detail',
   standalone: true,
-  imports: [
-    CommonModule,
-    RouterModule,
-    LoadingSpinnerComponent,
-    ErrorStateComponent,
-  ],
+  imports: [RouterModule, LoadingSpinnerComponent, ErrorStateComponent],
   templateUrl: './blog-detail.component.html',
   styleUrl: './blog-detail.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BlogDetailComponent implements OnInit, OnDestroy {
-
   private router = inject(Router);
   private route = inject(ActivatedRoute);
   private destroyRef = inject(DestroyRef);
@@ -73,16 +79,11 @@ export class BlogDetailComponent implements OnInit, OnDestroy {
   authorInfo = computed(() => this.portfolioService.personalInfo());
 
   loading = computed(
-    () =>
-      !this.currentBlogSignal() &&
-      !this.apiErrorSignal() &&
-      this.blogService.loading(),
+    () => !this.currentBlogSignal() && !this.apiErrorSignal() && this.blogService.loading(),
   );
-  
+
   error = computed(() =>
-    this.apiErrorSignal()
-      ? 'Failed to load blog. Please try again.'
-      : this.blogService.error(),
+    this.apiErrorSignal() ? 'Failed to load blog. Please try again.' : this.blogService.error(),
   );
 
   /**
@@ -112,7 +113,9 @@ export class BlogDetailComponent implements OnInit, OnDestroy {
       if (!result) {
         this.apiErrorSignal.set(true);
         this.currentBlogSignal.set(null);
-        this.environmentService.logWarn('BlogDetail: Route resolver data missing - routing configuration issue');
+        this.environmentService.logWarn(
+          'BlogDetail: Route resolver data missing - routing configuration issue',
+        );
         return;
       }
       if (result.blog) {
@@ -130,7 +133,9 @@ export class BlogDetailComponent implements OnInit, OnDestroy {
         this.currentBlogSignal.set(null);
         this.scrollToTop();
       } else {
-        this.environmentService.logWarn('BlogDetail: Unexpected resolver state - blog and error both null');
+        this.environmentService.logWarn(
+          'BlogDetail: Unexpected resolver state - blog and error both null',
+        );
         this.router.navigate(['/blogs']);
       }
     });
@@ -232,8 +237,7 @@ export class BlogDetailComponent implements OnInit, OnDestroy {
   }
 
   private copyToClipboard(): void {
-    if (!isPlatformBrowser(this.platformId) || !window.navigator?.clipboard)
-      return;
+    if (!isPlatformBrowser(this.platformId) || !window.navigator?.clipboard) return;
     window.navigator.clipboard.writeText(window.location.href).catch(() => {});
   }
 
@@ -245,7 +249,7 @@ export class BlogDetailComponent implements OnInit, OnDestroy {
   }
 
   toggleChatheadPanel(): void {
-    this.chatheadOpen.update(v => !v);
+    this.chatheadOpen.update((v) => !v);
     if (!this.chatheadOpen()) {
       if (this.askSubscription) {
         this.askSubscription.unsubscribe();
@@ -290,15 +294,15 @@ export class BlogDetailComponent implements OnInit, OnDestroy {
       const stream$ = this.blogService.askAboutBlogStream(slug, question);
       ask$ = stream$.pipe(
         catchError(() =>
-          this.blogService.askAboutBlog(slug, question).pipe(
-            map(response => response?.answer ?? null),
-          ),
+          this.blogService
+            .askAboutBlog(slug, question)
+            .pipe(map((response) => response?.answer ?? null)),
         ),
       );
     } else {
-      ask$ = this.blogService.askAboutBlog(slug, question).pipe(
-        map(response => response?.answer ?? null),
-      );
+      ask$ = this.blogService
+        .askAboutBlog(slug, question)
+        .pipe(map((response) => response?.answer ?? null));
     }
     this.askSubscription = ask$
       .pipe(
@@ -317,12 +321,19 @@ export class BlogDetailComponent implements OnInit, OnDestroy {
           }
         },
         error: (err: unknown) => {
-          const standardizedError = err as { code?: string; retryAfterSeconds?: number } | null;
+          const standardizedError = err as {
+            code?: string;
+            retryAfterSeconds?: number;
+          } | null;
           if (standardizedError?.code === 'RATE_LIMITED') {
             this.askErrorSignal.set('Too many requests. Please try again later.');
             const retryAfter = standardizedError.retryAfterSeconds;
             if (typeof retryAfter === 'number' && retryAfter > 0) {
-              startRateLimitCountdown(retryAfter, this.askRateLimitCountdownSignal, this.destroyRef);
+              startRateLimitCountdown(
+                retryAfter,
+                this.askRateLimitCountdownSignal,
+                this.destroyRef,
+              );
             }
           } else {
             this.askErrorSignal.set('Something went wrong. Please try again.');
@@ -334,5 +345,4 @@ export class BlogDetailComponent implements OnInit, OnDestroy {
   setAskQuestionInput(value: string): void {
     this.askQuestionInput.set(value);
   }
-
 }

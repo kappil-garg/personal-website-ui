@@ -1,5 +1,15 @@
-import { Component, OnInit, OnDestroy, signal, computed, ChangeDetectionStrategy, inject, ChangeDetectorRef, DestroyRef } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import {
+  Component,
+  OnInit,
+  OnDestroy,
+  signal,
+  computed,
+  ChangeDetectionStrategy,
+  inject,
+  ChangeDetectorRef,
+  DestroyRef,
+} from '@angular/core';
+
 import { RouterModule } from '@angular/router';
 import { debounceTime, distinctUntilChanged, Subject, takeUntil } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -15,20 +25,15 @@ import { SeoService } from '../../shared/services/seo.service';
 @Component({
   selector: 'app-blogs',
   standalone: true,
-  imports: [
-    CommonModule,
-    RouterModule,
-    LoadingSpinnerComponent,
-  ],
+  imports: [RouterModule, LoadingSpinnerComponent],
   templateUrl: './blogs.component.html',
   styleUrl: './blogs.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BlogsComponent implements OnInit, OnDestroy {
-  
   private destroyRef = inject(DestroyRef);
   private cdr = inject(ChangeDetectorRef);
-  
+
   private seoService = inject(SeoService);
   public blogService = inject(BlogService);
   private environmentService = inject(EnvironmentService);
@@ -36,17 +41,11 @@ export class BlogsComponent implements OnInit, OnDestroy {
 
   private searchTermSignal = signal<string>('');
 
-  private sortOrderSignal = signal<SortOrder>(
-    APP_CONSTANTS.BLOG.SORT_ORDERS.DESC,
-  );
-  
-  private sortBySignal = signal<SortOption>(
-    APP_CONSTANTS.BLOG.SORT_OPTIONS.PUBLISHED_AT,
-  );
-  
-  private selectedCategorySignal = signal<BlogCategory | 'ALL'>(
-    APP_CONSTANTS.CATEGORIES.ALL,
-  );
+  private sortOrderSignal = signal<SortOrder>(APP_CONSTANTS.BLOG.SORT_ORDERS.DESC);
+
+  private sortBySignal = signal<SortOption>(APP_CONSTANTS.BLOG.SORT_OPTIONS.PUBLISHED_AT);
+
+  private selectedCategorySignal = signal<BlogCategory | 'ALL'>(APP_CONSTANTS.CATEGORIES.ALL);
 
   private destroy$ = new Subject<void>();
   private searchSubject = new Subject<string>();
@@ -96,7 +95,10 @@ export class BlogsComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.seoService.setBlogsListingMetaTags();
     const needsLoading = !this.blogService.hasFullListLoaded && !this.blogService.loading();
-    const needsRefresh = this.blogService.hasFullListLoaded && !this.blogService.isCacheFresh() && !this.blogService.loading();
+    const needsRefresh =
+      this.blogService.hasFullListLoaded &&
+      !this.blogService.isCacheFresh() &&
+      !this.blogService.loading();
     if (needsLoading || needsRefresh) {
       this.loadBlogs(needsRefresh);
     } else {
@@ -119,17 +121,18 @@ export class BlogsComponent implements OnInit, OnDestroy {
   }
 
   private loadBlogs(forceRefresh: boolean = false): void {
-    this.blogService.fetchBlogs({ forceRefresh }).pipe(
-      takeUntilDestroyed(this.destroyRef)
-    ).subscribe({
-      next: () => {
-        this.cdr.markForCheck();
-      },
-      error: (error) => {
-        this.environmentService.warn('Failed to load blogs:', error);
-        this.cdr.markForCheck();
-      }
-    });
+    this.blogService
+      .fetchBlogs({ forceRefresh })
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          this.cdr.markForCheck();
+        },
+        error: (error) => {
+          this.environmentService.warn('Failed to load blogs:', error);
+          this.cdr.markForCheck();
+        },
+      });
   }
 
   onCategoryClick(categoryKey: string): void {
@@ -176,9 +179,10 @@ export class BlogsComponent implements OnInit, OnDestroy {
   }
 
   retryFetchBlogs(): void {
-    this.blogService.fetchBlogs({ forceRefresh: true }).pipe(
-      takeUntilDestroyed(this.destroyRef)
-    ).subscribe();
+    this.blogService
+      .fetchBlogs({ forceRefresh: true })
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe();
   }
 
   onKeyDown(event: KeyboardEvent, action: () => void): void {
@@ -187,5 +191,4 @@ export class BlogsComponent implements OnInit, OnDestroy {
       action();
     }
   }
-  
 }

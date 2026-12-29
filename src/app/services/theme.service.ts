@@ -8,7 +8,6 @@ export type ThemeMode = 'light' | 'dark';
   providedIn: 'root',
 })
 export class ThemeService {
-
   private readonly isBrowser: boolean;
   private readonly storageKey = 'portfolio-theme';
   private readonly platformId = inject(PLATFORM_ID);
@@ -36,9 +35,7 @@ export class ThemeService {
       if (stored === 'light' || stored === 'dark') {
         this.currentTheme.set(stored);
       } else {
-        const prefersDark = window.matchMedia(
-          '(prefers-color-scheme: dark)',
-        ).matches;
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
         this.currentTheme.set(prefersDark ? 'dark' : 'light');
       }
     } catch (error) {
@@ -109,5 +106,4 @@ export class ThemeService {
       }
     });
   }
-
 }

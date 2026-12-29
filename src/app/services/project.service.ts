@@ -10,9 +10,8 @@ import { EnvironmentService } from '../shared/services/environment.service';
   providedIn: 'root',
 })
 export class ProjectService {
-  
   private readonly API_BASE_URL = `${environment.apiUrl}/projects`;
-  
+
   private readonly CACHE_TTL_MS = 10 * 60 * 1000;
   private readonly REQUEST_TIMEOUT_MS = 15 * 1000;
 
@@ -48,10 +47,10 @@ export class ProjectService {
     this.loadingSignal.set(true);
     return this.http.get<ApiResponse<Project[]>>(`${this.API_BASE_URL}`).pipe(
       timeout(this.REQUEST_TIMEOUT_MS),
-      map(response => {
+      map((response) => {
         const projects = response.data || [];
-        const sortedProjects = projects.sort((a, b) => 
-          (b.displayOrder ?? 0) - (a.displayOrder ?? 0)
+        const sortedProjects = projects.sort(
+          (a, b) => (b.displayOrder ?? 0) - (a.displayOrder ?? 0),
         );
         this.projectsSignal.set(sortedProjects);
         this.errorSignal.set(null);
@@ -59,10 +58,14 @@ export class ProjectService {
         this.lastFetchedAt = Date.now();
         return sortedProjects;
       }),
-      catchError(error => {
+      catchError((error) => {
         const hasExistingData = this.projectsSignal().length > 0;
         if (error instanceof TimeoutError) {
-          this.environmentService.warn('Project request timed out after', this.REQUEST_TIMEOUT_MS, 'ms');
+          this.environmentService.warn(
+            'Project request timed out after',
+            this.REQUEST_TIMEOUT_MS,
+            'ms',
+          );
         } else {
           this.environmentService.warn('Error fetching projects:', error);
         }
@@ -75,22 +78,26 @@ export class ProjectService {
       }),
       finalize(() => {
         this.loadingSignal.set(false);
-      })
+      }),
     );
   }
 
   fetchProjectById(id: string): Observable<Project | null> {
-    const cached = this.projectsSignal().find(project => project.id === id);
+    const cached = this.projectsSignal().find((project) => project.id === id);
     if (cached) {
       return of(cached);
     }
     this.loadingSignal.set(true);
     return this.http.get<ApiResponse<Project>>(`${this.API_BASE_URL}/${id}`).pipe(
       timeout(this.REQUEST_TIMEOUT_MS),
-      map(response => response.data ?? null),
-      catchError(error => {
+      map((response) => response.data ?? null),
+      catchError((error) => {
         if (error instanceof TimeoutError) {
-          this.environmentService.warn('Project detail request timed out after', this.REQUEST_TIMEOUT_MS, 'ms');
+          this.environmentService.warn(
+            'Project detail request timed out after',
+            this.REQUEST_TIMEOUT_MS,
+            'ms',
+          );
         } else {
           this.environmentService.warn('Error fetching project detail:', error);
         }
@@ -98,8 +105,7 @@ export class ProjectService {
       }),
       finalize(() => {
         this.loadingSignal.set(false);
-      })
+      }),
     );
   }
-
 }

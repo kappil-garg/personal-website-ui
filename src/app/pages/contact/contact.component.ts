@@ -1,5 +1,14 @@
-import { Component, OnInit, computed, inject, signal, ChangeDetectionStrategy, ChangeDetectorRef, DestroyRef } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import {
+  Component,
+  OnInit,
+  computed,
+  inject,
+  signal,
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  DestroyRef,
+} from '@angular/core';
+
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { timer } from 'rxjs';
@@ -11,16 +20,12 @@ import { startRateLimitCountdown } from '../../shared/utils/rate-limit-countdown
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-  ],
+  imports: [ReactiveFormsModule],
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ContactComponent implements OnInit {
-
   private fb = inject(FormBuilder);
   private destroyRef = inject(DestroyRef);
   private cdr = inject(ChangeDetectorRef);
@@ -52,12 +57,13 @@ export class ContactComponent implements OnInit {
   ngOnInit(): void {
     this.seoService.setContactMetaTags();
     if (!this.portfolioService.hasDataLoaded && !this.portfolioService.loading()) {
-      this.portfolioService.loadPersonalInfo().pipe(
-        takeUntilDestroyed(this.destroyRef)
-      ).subscribe({
-        next: () => this.cdr.markForCheck(),
-        error: () => this.cdr.markForCheck()
-      });
+      this.portfolioService
+        .loadPersonalInfo()
+        .pipe(takeUntilDestroyed(this.destroyRef))
+        .subscribe({
+          next: () => this.cdr.markForCheck(),
+          error: () => this.cdr.markForCheck(),
+        });
     } else {
       this.cdr.markForCheck();
     }
@@ -68,47 +74,48 @@ export class ContactComponent implements OnInit {
       return;
     }
     if (this.contactForm.valid) {
-      this.contactService.submitContactForm(this.contactForm.value).pipe(
-        takeUntilDestroyed(this.destroyRef)
-      ).subscribe({
-        next: (response) => {
-          if (response.success) {
-            this.contactForm.reset({
-              name: '',
-              email: '',
-              subject: '',
-              message: ''
-            });
-            Object.keys(this.contactForm.controls).forEach(key => {
-              const control = this.contactForm.get(key);
-              control?.markAsUntouched();
-              control?.markAsPristine();
-            });
-            timer(3000).pipe(
-              takeUntilDestroyed(this.destroyRef)
-            ).subscribe(() => {
-              this.contactService.resetFormState();
+      this.contactService
+        .submitContactForm(this.contactForm.value)
+        .pipe(takeUntilDestroyed(this.destroyRef))
+        .subscribe({
+          next: (response) => {
+            if (response.success) {
+              this.contactForm.reset({
+                name: '',
+                email: '',
+                subject: '',
+                message: '',
+              });
+              Object.keys(this.contactForm.controls).forEach((key) => {
+                const control = this.contactForm.get(key);
+                control?.markAsUntouched();
+                control?.markAsPristine();
+              });
+              timer(3000)
+                .pipe(takeUntilDestroyed(this.destroyRef))
+                .subscribe(() => {
+                  this.contactService.resetFormState();
+                  this.cdr.markForCheck();
+                });
+            } else {
+              const retryAfter = this.contactService.retryAfterSeconds();
+              if (retryAfter > 0) {
+                startRateLimitCountdown(retryAfter, this.rateLimitCountdown, this.destroyRef);
+              }
               this.cdr.markForCheck();
-            });
-          } else {
-            const retryAfter = this.contactService.retryAfterSeconds();
-            if (retryAfter > 0) {
-              startRateLimitCountdown(retryAfter, this.rateLimitCountdown, this.destroyRef);
             }
+          },
+          error: () => {
             this.cdr.markForCheck();
-          }
-        },
-        error: () => {
-          this.cdr.markForCheck();
-        }
-      });
+          },
+        });
     } else {
       this.markFormGroupTouched(this.contactForm);
     }
   }
 
   private markFormGroupTouched(formGroup: FormGroup): void {
-    Object.keys(formGroup.controls).forEach(key => {
+    Object.keys(formGroup.controls).forEach((key) => {
       const control = formGroup.get(key);
       control?.markAsTouched();
       if (control instanceof FormGroup) {
@@ -178,5 +185,4 @@ export class ContactComponent implements OnInit {
         },
       });
   }
-
 }

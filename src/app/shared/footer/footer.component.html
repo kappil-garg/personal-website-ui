@@ -2,9 +2,7 @@
   <div class="footer-container">
     <div class="footer-content">
       <div class="footer-left">
-        <p class="footer-copyright">
-          &copy; {{ currentYear }} Kapil Garg. All rights reserved.
-        </p>
+        <p class="footer-copyright">&copy; {{ currentYear }} Kapil Garg. All rights reserved.</p>
       </div>
       <div class="footer-center">
         <a
@@ -21,16 +19,12 @@
       <div class="footer-right">
         <a [routerLink]="footerLinks()[0].route" class="footer-link">
           <span class="footer-link-text">{{ footerLinks()[0].label }}</span>
-          <i
-            [class]="getIconClass(footerLinks()[0].id)"
-            class="footer-link-icon"
-          ></i>
+          <i [class]="getIconClass(footerLinks()[0].id)" class="footer-link-icon"></i>
         </a>
       </div>
     </div>
     <p class="footer-quote">
-      Do what you feel in your heart to be right, for you&rsquo;ll be criticized
-      anyway!!
+      Do what you feel in your heart to be right, for you&rsquo;ll be criticized anyway!!
     </p>
   </div>
 </footer>

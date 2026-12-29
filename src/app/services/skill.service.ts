@@ -10,9 +10,8 @@ import { EnvironmentService } from '../shared/services/environment.service';
   providedIn: 'root',
 })
 export class SkillService {
-  
   private readonly API_BASE_URL = `${environment.apiUrl}/skills`;
-  
+
   private readonly CACHE_TTL_MS = 10 * 60 * 1000;
   private readonly REQUEST_TIMEOUT_MS = 15 * 1000;
 
@@ -45,13 +44,13 @@ export class SkillService {
       this.errorSignal.set(null);
       return of(this.skillsSignal());
     }
-    
+
     this.errorSignal.set(null);
     this.loadingSignal.set(true);
-    
+
     return this.http.get<ApiResponse<Skill[]>>(`${this.API_BASE_URL}`).pipe(
       timeout(this.REQUEST_TIMEOUT_MS),
-      map(response => {
+      map((response) => {
         const skills = response.data || [];
         // Use stable sort: first by displayOrder, then by original index to preserve API order
         const sortedSkills = skills
@@ -61,17 +60,21 @@ export class SkillService {
             // If displayOrder is the same, maintain original order
             return orderDiff !== 0 ? orderDiff : a.originalIndex - b.originalIndex;
           })
-          .map(item => item.skill);
+          .map((item) => item.skill);
         this.skillsSignal.set(sortedSkills);
         this.errorSignal.set(null);
         this.hasFetched = true;
         this.lastFetchedAt = Date.now();
         return sortedSkills;
       }),
-      catchError(error => {
+      catchError((error) => {
         const hasExistingData = this.skillsSignal().length > 0;
         if (error instanceof TimeoutError) {
-          this.environmentService.warn('Skills request timed out after', this.REQUEST_TIMEOUT_MS, 'ms');
+          this.environmentService.warn(
+            'Skills request timed out after',
+            this.REQUEST_TIMEOUT_MS,
+            'ms',
+          );
         } else {
           this.environmentService.warn('Error fetching skills:', error);
         }
@@ -84,8 +87,7 @@ export class SkillService {
       }),
       finalize(() => {
         this.loadingSignal.set(false);
-      })
+      }),
     );
   }
-
 }

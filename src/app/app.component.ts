@@ -14,7 +14,6 @@ import { PortfolioChatWidgetComponent } from './shared/components/portfolio-chat
   styleUrl: './app.component.scss',
 })
 export class AppComponent implements OnInit {
-
   private router = inject(Router);
   private platformId = inject(PLATFORM_ID);
   isBlogDetailRoute: WritableSignal<boolean> = signal(false);
@@ -38,5 +37,4 @@ export class AppComponent implements OnInit {
       this.isProjectDetailRoute.set(/^\/projects\/[^/]+$/.test(currentUrl));
     }
   }
-  
 }

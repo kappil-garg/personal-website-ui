@@ -8,7 +8,6 @@ import { Project } from '../../models/project.interface';
   providedIn: 'root',
 })
 export class SeoService {
-
   private meta = inject(Meta);
   private title = inject(Title);
   private document = inject(DOCUMENT);
@@ -17,7 +16,8 @@ export class SeoService {
   private readonly baseUrl = 'https://www.kappilgarg.dev';
   private readonly defaultImage = 'https://www.kappilgarg.dev/assets/images/profile-pic.png';
   private readonly defaultTitle = 'Kapil Garg - Senior Java Backend Engineer & Tech Explorer';
-  private readonly defaultDescription = 'Senior Java Backend Engineer with 8+ years of experience in enterprise-grade software solutions. Specialized in Spring Boot, Angular, and modern web technologies.';
+  private readonly defaultDescription =
+    'Senior Java Backend Engineer with 8+ years of experience in enterprise-grade software solutions. Specialized in Spring Boot, Angular, and modern web technologies.';
 
   setBlogPostMetaTags(blog: Blog): void {
     const title = `${blog.title} - Kapil Garg`;
@@ -78,14 +78,15 @@ export class SeoService {
   private slugToReadableTitle(slug: string): string {
     return slug
       .split('-')
-      .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
       .join(' ');
   }
 
   setBlogsListingMetaTags(): void {
     const title = 'Blogs - Kapil Garg';
     const url = `${this.baseUrl}/blogs`;
-    const description = 'Read my thoughts, insights, and experiences from my journey in technology, life, and career. Technical tutorials, career advice, and personal stories.';
+    const description =
+      'Read my thoughts, insights, and experiences from my journey in technology, life, and career. Technical tutorials, career advice, and personal stories.';
     this.title.setTitle(title);
     this.updateOrCreateMetaTag('name', 'description', description);
     this.setSocialMeta({
@@ -102,7 +103,8 @@ export class SeoService {
   setExperienceMetaTags(): void {
     const title = 'Experience - Kapil Garg';
     const url = `${this.baseUrl}/experience`;
-    const description = 'My professional journey and the organizations I\'ve had the privilege to work with. Explore my work experience, achievements, and the technologies I\'ve worked with.';
+    const description =
+      "My professional journey and the organizations I've had the privilege to work with. Explore my work experience, achievements, and the technologies I've worked with.";
     this.title.setTitle(title);
     this.updateOrCreateMetaTag('name', 'description', description);
     this.updateOrCreateMetaTag('property', 'og:type', 'website');
@@ -123,7 +125,8 @@ export class SeoService {
   setProjectsMetaTags(): void {
     const title = 'Projects - Kapil Garg';
     const url = `${this.baseUrl}/projects`;
-    const description = 'A collection of projects I\'ve worked on, showcasing my skills and experience in software development. Explore my portfolio of applications and solutions.';
+    const description =
+      "A collection of projects I've worked on, showcasing my skills and experience in software development. Explore my portfolio of applications and solutions.";
     this.title.setTitle(title);
     this.updateOrCreateMetaTag('name', 'description', description);
     this.setSocialMeta({
@@ -140,8 +143,9 @@ export class SeoService {
   setProjectDetailMetaTags(project: Project): void {
     const title = `${project.title} - Project | Kapil Garg`;
     const projectUrl = `${this.baseUrl}/projects/${project.id}`;
-    const description = project.shortDescription
-      || 'Detailed case study of this project, including architecture decisions and implementation impact.';
+    const description =
+      project.shortDescription ||
+      'Detailed case study of this project, including architecture decisions and implementation impact.';
     const image = project.featuredImage?.trim()
       ? this.normalizeImageUrl(project.featuredImage)
       : this.defaultImage;
@@ -161,7 +165,8 @@ export class SeoService {
   setEducationMetaTags(): void {
     const title = 'Education - Kapil Garg';
     const url = `${this.baseUrl}/education`;
-    const description = 'My academic journey and professional degrees. Explore my educational background and qualifications.';
+    const description =
+      'My academic journey and professional degrees. Explore my educational background and qualifications.';
     this.title.setTitle(title);
     this.updateOrCreateMetaTag('name', 'description', description);
     this.setSocialMeta({
@@ -178,7 +183,8 @@ export class SeoService {
   setCertificationsMetaTags(): void {
     const title = 'Certifications - Kapil Garg';
     const url = `${this.baseUrl}/certifications`;
-    const description = 'Professional certifications and courses I\'ve completed. Explore my continuous learning journey and professional development achievements.';
+    const description =
+      "Professional certifications and courses I've completed. Explore my continuous learning journey and professional development achievements.";
     this.title.setTitle(title);
     this.updateOrCreateMetaTag('name', 'description', description);
     this.setSocialMeta({
@@ -195,7 +201,8 @@ export class SeoService {
   setContactMetaTags(): void {
     const title = 'Contact - Kapil Garg';
     const url = `${this.baseUrl}/contact`;
-    const description = 'Get in touch with me for collaborations, opportunities, or just to say hello. Send me a message and I\'ll respond as soon as possible.';
+    const description =
+      "Get in touch with me for collaborations, opportunities, or just to say hello. Send me a message and I'll respond as soon as possible.";
     this.title.setTitle(title);
     this.updateOrCreateMetaTag('name', 'description', description);
     this.setSocialMeta({
@@ -212,7 +219,8 @@ export class SeoService {
   setSkillsMetaTags(): void {
     const title = 'Skills - Kapil Garg';
     const url = `${this.baseUrl}/skills`;
-    const description = 'A comprehensive overview of my technical skills, including programming languages, frameworks, tools, and technologies I work with to build modern applications.';
+    const description =
+      'A comprehensive overview of my technical skills, including programming languages, frameworks, tools, and technologies I work with to build modern applications.';
     this.title.setTitle(title);
     this.updateOrCreateMetaTag('name', 'description', description);
     this.setSocialMeta({
@@ -313,9 +321,7 @@ export class SeoService {
   }
 
   private updateOrCreateLinkTag(rel: string, href: string): void {
-    const linkTag = this.document.querySelector(
-      `link[rel="${rel}"]`,
-    ) as HTMLLinkElement | null;
+    const linkTag = this.document.querySelector(`link[rel="${rel}"]`) as HTMLLinkElement | null;
     if (linkTag) {
       linkTag.setAttribute('href', href);
     } else {
@@ -327,15 +333,15 @@ export class SeoService {
   }
 
   private generateKeywords(blog: Blog): string {
-    const baseKeywords = 'Kapil Garg, Java Developer, Full Stack Developer, Spring Boot, Angular, Blog';
-    const categoryKeywords = blog.category
-      ? `${blog.category.toLowerCase()}, `
-      : '';
+    const baseKeywords =
+      'Kapil Garg, Java Developer, Full Stack Developer, Spring Boot, Angular, Blog';
+    const categoryKeywords = blog.category ? `${blog.category.toLowerCase()}, ` : '';
     return `${categoryKeywords}${baseKeywords}`;
   }
 
   private generateFallbackKeywords(readableTitle: string): string {
-    const baseKeywords = 'Kapil Garg, Java Developer, Full Stack Developer, Spring Boot, Angular, Blog';
+    const baseKeywords =
+      'Kapil Garg, Java Developer, Full Stack Developer, Spring Boot, Angular, Blog';
     return `${readableTitle}, ${baseKeywords}`;
   }
 
@@ -343,12 +349,12 @@ export class SeoService {
     const sanitizedUrl = imageUrl.split('?')[0];
     const extension = sanitizedUrl.split('.').pop()?.toLowerCase() || 'png';
     const typeMap: Record<string, string> = {
-      'jpg': 'image/jpeg',
-      'jpeg': 'image/jpeg',
-      'png': 'image/png',
-      'gif': 'image/gif',
-      'webp': 'image/webp',
-      'svg': 'image/svg+xml',
+      jpg: 'image/jpeg',
+      jpeg: 'image/jpeg',
+      png: 'image/png',
+      gif: 'image/gif',
+      webp: 'image/webp',
+      svg: 'image/svg+xml',
     };
     return typeMap[extension] || 'image/png';
   }
@@ -366,5 +372,4 @@ export class SeoService {
     }
     return `${this.baseUrl}/${imageUrl}`;
   }
-
 }

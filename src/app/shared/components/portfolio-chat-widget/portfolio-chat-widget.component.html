@@ -6,53 +6,34 @@
   title="Ask About Kapil"
 >
   <span class="chat-toggle-icon">
-    <img
-      [src]="owlIconPath"
-      alt=""
-      width="48"
-      height="48"
-      class="chat-toggle-owl"
-    />
+    <img [src]="owlIconPath" alt="" width="48" height="48" class="chat-toggle-owl" />
   </span>
 </button>
 
 @if (isOpen()) {
   <section
     class="chat-panel"
-    [attr.aria-label]="
-      projectContextId() ? 'Project chat assistant' : 'Kapil portfolio chat'
-    "
+    [attr.aria-label]="projectContextId() ? 'Project chat assistant' : 'Kapil portfolio chat'"
   >
     <header class="chat-header">
       <div class="chat-header-main">
         <span class="chat-title">{{
-          projectContextId() ? "Ask about this project" : "Ask About Kapil"
+          projectContextId() ? 'Ask about this project' : 'Ask About Kapil'
         }}</span>
         <span class="chat-subtitle">{{
-          projectContextId() ? "Scoped to this project" : "Portfolio assistant"
+          projectContextId() ? 'Scoped to this project' : 'Portfolio assistant'
         }}</span>
       </div>
-      <button
-        type="button"
-        class="chat-close-button"
-        (click)="close()"
-        aria-label="Close chat"
-      >
+      <button type="button" class="chat-close-button" (click)="close()" aria-label="Close chat">
         <i class="fas fa-times"></i>
       </button>
     </header>
 
     <div class="chat-messages" role="log" aria-live="polite">
       @for (message of messages(); track trackByIndex($index)) {
-        <div
-          class="chat-message"
-          [class.chat-message-user]="message.role === 'user'"
-        >
-          <div
-            class="chat-message-bubble"
-            [innerHTML]="getMessageHtml(message)"
-          ></div>
-          @if (message.role === "assistant" && message.sources?.length) {
+        <div class="chat-message" [class.chat-message-user]="message.role === 'user'">
+          <div class="chat-message-bubble" [innerHTML]="getMessageHtml(message)"></div>
+          @if (message.role === 'assistant' && message.sources?.length) {
             <div class="chat-sources" aria-label="Sources used for this answer">
               <span class="chat-sources-label">Sources</span>
               <ul>

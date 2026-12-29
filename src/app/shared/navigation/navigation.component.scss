@@ -1,4 +1,4 @@
-@use "../../../styles/breakpoints.scss" as *;
+@use '../../../styles/breakpoints.scss' as *;
 
 .navbar {
   position: fixed;
@@ -20,8 +20,8 @@
   }
 }
 
-:host-context([data-color-scheme="dark"]) .navbar,
-[data-color-scheme="dark"] .navbar {
+:host-context([data-color-scheme='dark']) .navbar,
+[data-color-scheme='dark'] .navbar {
   background: rgba(31, 33, 33, 0.95);
   border-bottom: 1px solid rgba(119, 124, 124, 0.15);
 
@@ -512,7 +512,7 @@
   }
 }
 
-@include respond-below("md") {
+@include respond-below('md') {
   .nav-container {
     padding: 0 var(--space-5);
     height: var(--navbar-height);
@@ -547,7 +547,7 @@
   }
 }
 
-@include respond-between("sm", "md") {
+@include respond-between('sm', 'md') {
   .nav-container {
     padding: 0 var(--space-6);
     height: var(--navbar-height);

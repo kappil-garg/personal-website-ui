@@ -5,8 +5,7 @@
       <div class="hero-content">
         <h1 class="hero-title">Work Experience</h1>
         <p class="hero-subtitle">
-          My professional journey and the organizations I've had the privilege
-          to work with.
+          My professional journey and the organizations I've had the privilege to work with.
         </p>
       </div>
     </div>
@@ -17,10 +16,7 @@
     <!-- Loading State -->
     @if (loading()) {
       <div class="loading-container">
-        <app-loading-spinner
-          message="Loading experience..."
-          size="large"
-        ></app-loading-spinner>
+        <app-loading-spinner message="Loading experience..." size="large"></app-loading-spinner>
       </div>
     }
 
@@ -39,16 +35,8 @@
     <!-- Experience Timeline -->
     @if (!loading() && !hasError() && experiences().length > 0) {
       <div class="experience-timeline">
-        @for (
-          experience of experiences();
-          track experience.id;
-          let i = $index
-        ) {
-          <div
-            class="timeline-item"
-            [attr.data-index]="i"
-            [class.current]="experience.isCurrent"
-          >
+        @for (experience of experiences(); track experience.id; let i = $index) {
+          <div class="timeline-item" [attr.data-index]="i" [class.current]="experience.isCurrent">
             <!-- Timeline Line -->
             @if (i < experiences().length - 1) {
               <div class="timeline-line"></div>
@@ -107,11 +95,7 @@
                 </div>
                 <div class="date-range">
                   <span class="duration">{{
-                    getDuration(
-                      experience.startDate,
-                      experience.endDate,
-                      experience.isCurrent
-                    )
+                    getDuration(experience.startDate, experience.endDate, experience.isCurrent)
                   }}</span>
                   @if (experience.isCurrent) {
                     <span class="current-badge">Current</span>
@@ -155,9 +139,7 @@
                 }
 
                 <!-- Highlights -->
-                @if (
-                  experience.highlights && experience.highlights.length > 0
-                ) {
+                @if (experience.highlights && experience.highlights.length > 0) {
                   <div class="highlights-section">
                     <h4 class="section-title">
                       <i class="fas fa-star" aria-hidden="true"></i>

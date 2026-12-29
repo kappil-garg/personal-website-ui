@@ -8,7 +8,6 @@ import { environment } from '../../../environments/environment';
  * Client-side requests don't need API keys as blog endpoints are public.
  */
 export const apiKeyInterceptor: HttpInterceptorFn = (req, next) => {
-
   const platformId = inject(PLATFORM_ID);
   const isServer = isPlatformServer(platformId);
 
@@ -19,12 +18,8 @@ export const apiKeyInterceptor: HttpInterceptorFn = (req, next) => {
   const requestUrl = req.url;
   const apiBaseUrl = environment.apiUrl;
 
-  const normalizedApiUrl = apiBaseUrl.endsWith('/')
-    ? apiBaseUrl.slice(0, -1)
-    : apiBaseUrl;
-  const normalizedRequestUrl = requestUrl.endsWith('/')
-    ? requestUrl.slice(0, -1)
-    : requestUrl;
+  const normalizedApiUrl = apiBaseUrl.endsWith('/') ? apiBaseUrl.slice(0, -1) : apiBaseUrl;
+  const normalizedRequestUrl = requestUrl.endsWith('/') ? requestUrl.slice(0, -1) : requestUrl;
 
   const isApiRequest = normalizedRequestUrl.startsWith(normalizedApiUrl);
 
@@ -39,9 +34,10 @@ export const apiKeyInterceptor: HttpInterceptorFn = (req, next) => {
     return next(req);
   }
 
-  const apiKey = typeof process !== 'undefined'
-    ? (process.env?.['API_SERVER_KEY'] || process.env?.['API_KEY'])
-    : undefined;
+  const apiKey =
+    typeof process !== 'undefined'
+      ? process.env?.['API_SERVER_KEY'] || process.env?.['API_KEY']
+      : undefined;
 
   if (apiKey) {
     req = req.clone({
@@ -52,5 +48,4 @@ export const apiKeyInterceptor: HttpInterceptorFn = (req, next) => {
   }
 
   return next(req);
-
 };

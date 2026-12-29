@@ -1,4 +1,4 @@
-@use "../../../styles/breakpoints.scss" as *;
+@use '../../../styles/breakpoints.scss' as *;
 
 .hero-section {
   display: grid;
@@ -9,9 +9,7 @@
   margin: 0 auto;
   padding: 0 var(--space-5);
   width: 100%;
-  min-height: calc(
-    100vh - var(--navbar-height) - var(--hero-top-spacing-mobile)
-  );
+  min-height: calc(100vh - var(--navbar-height) - var(--hero-top-spacing-mobile));
   position: relative;
 }
 
@@ -96,7 +94,7 @@
   }
 
   &::before {
-    content: "";
+    content: '';
     position: absolute;
     top: 50%;
     left: 50%;
@@ -149,8 +147,8 @@
   }
 
   // Dark mode support for GitHub hover
-  :host-context([data-color-scheme="dark"]) &,
-  [data-color-scheme="dark"] & {
+  :host-context([data-color-scheme='dark']) &,
+  [data-color-scheme='dark'] & {
     &.social-link-github:hover {
       border-color: #f5f5f5;
       background: rgba(245, 245, 245, 0.16);
@@ -327,11 +325,7 @@
 }
 
 .btn-primary {
-  background: linear-gradient(
-    135deg,
-    var(--color-primary) 0%,
-    var(--color-primary-hover) 100%
-  );
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%);
   color: white;
   border-color: var(--color-primary);
   box-shadow: 0 4px 15px rgba(var(--color-primary-rgb), 0.3);
@@ -445,13 +439,13 @@
   }
 }
 
-@include respond-below("sm") {
+@include respond-below('sm') {
   .hero-image {
     margin-bottom: var(--space-4);
   }
 }
 
-@include respond-below("xs") {
+@include respond-below('xs') {
   .hero-section {
     padding: var(--space-6) var(--space-3);
   }

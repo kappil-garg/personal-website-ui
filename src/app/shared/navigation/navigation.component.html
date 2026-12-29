@@ -3,11 +3,7 @@
     <div class="nav-logo">
       <a routerLink="/home" class="logo-link" aria-label="Home">
         <span class="logo-tooltip" aria-hidden="true">Home</span>
-        <img
-          src="assets/images/personal-icon.png"
-          alt="KG"
-          class="logo-image"
-        />
+        <img src="assets/images/personal-icon.png" alt="KG" class="logo-image" />
       </a>
     </div>
 
@@ -16,11 +12,7 @@
         <div class="nav-tabs">
           @for (item of navigationItems(); track item.id) {
             <div class="nav-tab" [class.active]="isCurrentRoute(item.route)">
-              <a
-                [routerLink]="item.route"
-                class="nav-tab-link"
-                routerLinkActive="active"
-              >
+              <a [routerLink]="item.route" class="nav-tab-link" routerLinkActive="active">
                 <div class="nav-tab-icon">
                   <i [class]="getIconClass(item.id)" class="tab-icon"></i>
                 </div>
@@ -37,9 +29,7 @@
         class="theme-toggle"
         (click)="toggleTheme()"
         [attr.aria-label]="
-          'Switch to ' +
-          (themeService.currentTheme() === 'light' ? 'dark' : 'light') +
-          ' theme'
+          'Switch to ' + (themeService.currentTheme() === 'light' ? 'dark' : 'light') + ' theme'
         "
         title="Toggle theme"
       >
@@ -52,11 +42,7 @@
         ></i>
       </button>
 
-      <div
-        class="hamburger"
-        [class.active]="isMobileMenuOpen()"
-        (click)="toggleMobileMenu()"
-      >
+      <div class="hamburger" [class.active]="isMobileMenuOpen()" (click)="toggleMobileMenu()">
         <span class="bar"></span>
         <span class="bar"></span>
         <span class="bar"></span>
@@ -76,11 +62,7 @@
     (keydown)="onBackdropKeyDown($event)"
   ></div>
 }
-<div
-  class="mobile-nav-menu"
-  [class.active]="isMobileMenuOpen()"
-  (click)="$event.stopPropagation()"
->
+<div class="mobile-nav-menu" [class.active]="isMobileMenuOpen()" (click)="$event.stopPropagation()">
   <div class="nav-tabs">
     @for (item of navigationItems(); track item.id) {
       <div class="nav-tab" [class.active]="isCurrentRoute(item.route)">
@@ -105,9 +87,7 @@
       class="theme-toggle"
       (click)="toggleTheme()"
       [attr.aria-label]="
-        'Switch to ' +
-        (themeService.currentTheme() === 'light' ? 'dark' : 'light') +
-        ' theme'
+        'Switch to ' + (themeService.currentTheme() === 'light' ? 'dark' : 'light') + ' theme'
       "
       title="Toggle theme"
     >

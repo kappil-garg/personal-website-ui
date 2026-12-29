@@ -4,8 +4,8 @@
       <div class="hero-content">
         <h1 class="hero-title">Get In Touch</h1>
         <p class="hero-subtitle">
-          Have a question or want to work together? I'd love to hear from you.
-          Send me a message and I'll respond as soon as possible.
+          Have a question or want to work together? I'd love to hear from you. Send me a message and
+          I'll respond as soon as possible.
         </p>
       </div>
     </div>
@@ -16,8 +16,8 @@
       <div class="contact-info">
         <h2 class="section-title">You can reach out to me</h2>
         <p class="section-description">
-          Feel free to connect with me through any of these platforms or send me
-          a message using the form.
+          Feel free to connect with me through any of these platforms or send me a message using the
+          form.
         </p>
 
         @if (personalInfo()) {
@@ -71,16 +71,9 @@
 
       <div class="contact-form-container">
         <h2 class="section-title">Send me a message</h2>
-        <form
-          [formGroup]="contactForm"
-          (ngSubmit)="onSubmit()"
-          class="contact-form"
-          novalidate
-        >
+        <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="contact-form" novalidate>
           <div class="form-group">
-            <label for="name" class="form-label">
-              Name <span class="required">*</span>
-            </label>
+            <label for="name" class="form-label"> Name <span class="required">*</span> </label>
             <input
               type="text"
               id="name"
@@ -90,17 +83,15 @@
               placeholder="Your name"
               aria-describedby="name-error"
             />
-            @if (getFieldError("name")) {
+            @if (getFieldError('name')) {
               <span class="error-message" id="name-error" role="alert">
-                {{ getFieldError("name") }}
+                {{ getFieldError('name') }}
               </span>
             }
           </div>
 
           <div class="form-group">
-            <label for="email" class="form-label">
-              Email <span class="required">*</span>
-            </label>
+            <label for="email" class="form-label"> Email <span class="required">*</span> </label>
             <input
               type="email"
               id="email"
@@ -110,9 +101,9 @@
               placeholder="your.email@example.com"
               aria-describedby="email-error"
             />
-            @if (getFieldError("email")) {
+            @if (getFieldError('email')) {
               <span class="error-message" id="email-error" role="alert">
-                {{ getFieldError("email") }}
+                {{ getFieldError('email') }}
               </span>
             }
           </div>
@@ -128,9 +119,9 @@
               placeholder="What's this about?"
               aria-describedby="subject-error"
             />
-            @if (getFieldError("subject")) {
+            @if (getFieldError('subject')) {
               <span class="error-message" id="subject-error" role="alert">
-                {{ getFieldError("subject") }}
+                {{ getFieldError('subject') }}
               </span>
             }
           </div>
@@ -159,24 +150,19 @@
                   contactForm.get('message')?.value?.trim().length < 10
                 "
                 (click)="improveMessage()"
-                [title]="
-                  polishLoading() ? 'Improving...' : 'Improve message with AI'
-                "
+                [title]="polishLoading() ? 'Improving...' : 'Improve message with AI'"
                 aria-label="Improve message with AI"
               >
                 @if (polishLoading()) {
                   <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
                 } @else {
-                  <i
-                    class="fa-solid fa-wand-magic-sparkles"
-                    aria-hidden="true"
-                  ></i>
+                  <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
                 }
               </button>
             </div>
-            @if (getFieldError("message")) {
+            @if (getFieldError('message')) {
               <span class="error-message" id="message-error" role="alert">
-                {{ getFieldError("message") }}
+                {{ getFieldError('message') }}
               </span>
             }
           </div>

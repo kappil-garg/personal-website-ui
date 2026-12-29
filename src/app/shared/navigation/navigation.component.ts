@@ -1,5 +1,5 @@
 import { Component, signal, inject, OnDestroy, HostListener, PLATFORM_ID } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { isPlatformBrowser } from '@angular/common';
 import { RouterModule, Router, NavigationEnd } from '@angular/router';
 import { filter, takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
@@ -10,12 +10,11 @@ import { ThemeService } from '../../services/theme.service';
 @Component({
   selector: 'app-navigation',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [RouterModule],
   templateUrl: './navigation.component.html',
   styleUrl: './navigation.component.scss',
 })
 export class NavigationComponent implements OnDestroy {
-
   private router = inject(Router);
   private iconService = inject(IconService);
   private platformId = inject(PLATFORM_ID);
@@ -28,7 +27,7 @@ export class NavigationComponent implements OnDestroy {
   isMobileMenuOpen = signal(false);
   isScrolled = signal(false);
   navigationItems = signal<NavigationItem[]>(
-    [...NAVIGATION_ITEMS].sort((a, b) => a.order - b.order)
+    [...NAVIGATION_ITEMS].sort((a, b) => a.order - b.order),
   );
 
   constructor() {
@@ -54,7 +53,7 @@ export class NavigationComponent implements OnDestroy {
     if (!isPlatformBrowser(this.platformId)) {
       return;
     }
-    
+
     const scrollY = window.scrollY;
     this.isScrolled.set(scrollY > 10);
   }
@@ -164,5 +163,4 @@ export class NavigationComponent implements OnDestroy {
       this.restoreBodyScroll();
     }
   }
-
 }

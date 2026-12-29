@@ -1,4 +1,4 @@
-@use "../../../styles/variables.scss" as *;
+@use '../../../styles/variables.scss' as *;
 
 .education-section {
   min-height: 100vh;
@@ -8,24 +8,16 @@
 }
 
 .education-hero {
-  background: linear-gradient(
-    135deg,
-    var(--color-primary) 0%,
-    var(--color-teal-600) 100%
-  );
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-teal-600) 100%);
   color: white;
   padding: var(--space-16) 0;
   margin-bottom: var(--space-12);
   position: relative;
   z-index: 2;
 
-  :host-context([data-color-scheme="dark"]) &,
-  [data-color-scheme="dark"] & {
-    background: linear-gradient(
-      135deg,
-      var(--color-primary) 0%,
-      var(--color-teal-400) 100%
-    );
+  :host-context([data-color-scheme='dark']) &,
+  [data-color-scheme='dark'] & {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-teal-400) 100%);
     box-shadow: 0 4px 20px rgba(var(--color-primary-rgb), 0.2);
   }
 
@@ -245,11 +237,7 @@
   top: 48px;
   bottom: -32px;
   width: 2px;
-  background: linear-gradient(
-    to bottom,
-    var(--color-primary),
-    var(--color-teal-400)
-  );
+  background: linear-gradient(to bottom, var(--color-primary), var(--color-teal-400));
   opacity: 0.3;
 
   @media (max-width: 768px) {
@@ -338,8 +326,8 @@
   transition: all var(--duration-normal) var(--ease-standard);
   border: 1px solid var(--color-border);
 
-  :host-context([data-color-scheme="dark"]) &,
-  [data-color-scheme="dark"] & {
+  :host-context([data-color-scheme='dark']) &,
+  [data-color-scheme='dark'] & {
     background: var(--color-surface);
     border-color: var(--color-border);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
@@ -349,8 +337,8 @@
     transform: translateY(-4px);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 
-    :host-context([data-color-scheme="dark"]) &,
-    [data-color-scheme="dark"] & {
+    :host-context([data-color-scheme='dark']) &,
+    [data-color-scheme='dark'] & {
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
     }
   }
@@ -441,8 +429,8 @@
     }
   }
 
-  :host-context([data-color-scheme="dark"]) &,
-  [data-color-scheme="dark"] & {
+  :host-context([data-color-scheme='dark']) &,
+  [data-color-scheme='dark'] & {
     background: linear-gradient(
       135deg,
       var(--color-teal-700) 0%,
@@ -615,8 +603,8 @@
   flex-direction: column;
   align-items: stretch;
 
-  :host-context([data-color-scheme="dark"]) &,
-  [data-color-scheme="dark"] & {
+  :host-context([data-color-scheme='dark']) &,
+  [data-color-scheme='dark'] & {
     background: var(--color-surface);
     border-color: var(--color-border);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
@@ -626,8 +614,8 @@
     transform: translateY(-4px);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 
-    :host-context([data-color-scheme="dark"]) &,
-    [data-color-scheme="dark"] & {
+    :host-context([data-color-scheme='dark']) &,
+    [data-color-scheme='dark'] & {
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
     }
   }
@@ -694,8 +682,8 @@
 .organization-logo {
   background: var(--color-surface);
 
-  :host-context([data-color-scheme="dark"]) &,
-  [data-color-scheme="dark"] & {
+  :host-context([data-color-scheme='dark']) &,
+  [data-color-scheme='dark'] & {
     background: var(--color-gray-800);
     border-color: var(--color-border);
   }
@@ -731,8 +719,8 @@
     }
   }
 
-  :host-context([data-color-scheme="dark"]) &,
-  [data-color-scheme="dark"] & {
+  :host-context([data-color-scheme='dark']) &,
+  [data-color-scheme='dark'] & {
     background: linear-gradient(
       135deg,
       var(--color-teal-700) 0%,

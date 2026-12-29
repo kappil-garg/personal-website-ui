@@ -25,7 +25,10 @@ export interface PortfolioChatResponse {
 /** Thrown when the API returns 429 Too Many Requests. */
 export class PortfolioChatRateLimitError extends Error {
   override name = 'PortfolioChatRateLimitError';
-  constructor(message: string, public readonly retryAfterSeconds?: number) {
+  constructor(
+    message: string,
+    public readonly retryAfterSeconds?: number,
+  ) {
     super(message);
   }
 }
@@ -34,7 +37,6 @@ export class PortfolioChatRateLimitError extends Error {
   providedIn: 'root',
 })
 export class AiChatService {
-
   private readonly REQUEST_TIMEOUT_MS = 45_000;
 
   private readonly http = inject(HttpClient);
@@ -52,7 +54,11 @@ export class AiChatService {
       return { retryAfterSeconds };
     }
     if (typeof err === 'object' && err !== null) {
-      const o = err as { code?: string; status?: number; retryAfterSeconds?: number };
+      const o = err as {
+        code?: string;
+        status?: number;
+        retryAfterSeconds?: number;
+      };
       if (o.code === 'RATE_LIMITED' || o.status === 429) {
         return { retryAfterSeconds: o.retryAfterSeconds };
       }
@@ -60,29 +66,37 @@ export class AiChatService {
     return null;
   }
 
-  sendMessage(message: string, projectId?: string | null): Observable<PortfolioChatResponse | null> {
+  sendMessage(
+    message: string,
+    projectId?: string | null,
+  ): Observable<PortfolioChatResponse | null> {
     const payload: PortfolioChatRequest = { message, projectId };
-    return this.http
-      .post<ApiResponse<PortfolioChatResponse>>(this.getChatUrl(), payload)
-      .pipe(
-        timeout(this.REQUEST_TIMEOUT_MS),
-        map(response => response.data ?? null),
-        catchError(err => {
-          const rateLimit = this.rateLimitFromError(err);
-          if (rateLimit) {
-            this.environmentService.logWarn('Portfolio chat rate limited (429)');
-            return throwError(
-              () => new PortfolioChatRateLimitError('Too many requests. Please try again later.', rateLimit.retryAfterSeconds),
-            );
-          }
-          if (err instanceof TimeoutError) {
-            this.environmentService.logWarn('Portfolio chat request timed out after', this.REQUEST_TIMEOUT_MS, 'ms');
-          } else {
-            this.environmentService.logWarn('Error calling portfolio chat API:', err);
-          }
-          return of(null);
-        }),
-      );
+    return this.http.post<ApiResponse<PortfolioChatResponse>>(this.getChatUrl(), payload).pipe(
+      timeout(this.REQUEST_TIMEOUT_MS),
+      map((response) => response.data ?? null),
+      catchError((err) => {
+        const rateLimit = this.rateLimitFromError(err);
+        if (rateLimit) {
+          this.environmentService.logWarn('Portfolio chat rate limited (429)');
+          return throwError(
+            () =>
+              new PortfolioChatRateLimitError(
+                'Too many requests. Please try again later.',
+                rateLimit.retryAfterSeconds,
+              ),
+          );
+        }
+        if (err instanceof TimeoutError) {
+          this.environmentService.logWarn(
+            'Portfolio chat request timed out after',
+            this.REQUEST_TIMEOUT_MS,
+            'ms',
+          );
+        } else {
+          this.environmentService.logWarn('Error calling portfolio chat API:', err);
+        }
+        return of(null);
+      }),
+    );
   }
-
 }

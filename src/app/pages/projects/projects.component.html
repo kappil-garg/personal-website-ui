@@ -4,8 +4,8 @@
       <div class="hero-content">
         <h1 class="hero-title">Projects</h1>
         <p class="hero-subtitle">
-          A collection of projects I've worked on, showcasing my skills and
-          experience in software development.
+          A collection of projects I've worked on, showcasing my skills and experience in software
+          development.
         </p>
       </div>
     </div>
@@ -14,10 +14,7 @@
   <div class="container">
     @if (loading()) {
       <div class="loading-container">
-        <app-loading-spinner
-          message="Loading projects..."
-          size="large"
-        ></app-loading-spinner>
+        <app-loading-spinner message="Loading projects..." size="large"></app-loading-spinner>
       </div>
     }
 
@@ -37,11 +34,7 @@
         @for (project of projects(); track project.id) {
           <article class="project-card" (click)="openProjectDetail(project.id)">
             <div class="project-image">
-              <img
-                [src]="project.featuredImage"
-                [alt]="project.title"
-                loading="lazy"
-              />
+              <img [src]="project.featuredImage" [alt]="project.title" loading="lazy" />
               <div class="project-overlay">
                 @if (project.projectUrl) {
                   <a
@@ -71,9 +64,7 @@
                     (click)="$event.stopPropagation()"
                   >
                     <i class="fab fa-github" aria-hidden="true"></i>
-                    <span>{{
-                      project.githubLinks[0].label || "View Code"
-                    }}</span>
+                    <span>{{ project.githubLinks[0].label || 'View Code' }}</span>
                   </a>
                 }
               </div>

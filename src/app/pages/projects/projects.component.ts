@@ -1,5 +1,13 @@
-import { Component, OnInit, computed, inject, ChangeDetectionStrategy, ChangeDetectorRef, DestroyRef } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import {
+  Component,
+  OnInit,
+  computed,
+  inject,
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  DestroyRef,
+} from '@angular/core';
+
 import { Router, RouterModule } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ProjectService } from '../../services/project.service';
@@ -11,18 +19,12 @@ import { EnvironmentService } from '../../shared/services/environment.service';
 @Component({
   selector: 'app-projects',
   standalone: true,
-  imports: [
-    CommonModule,
-    RouterModule,
-    LoadingSpinnerComponent,
-    ErrorStateComponent,
-  ],
+  imports: [RouterModule, LoadingSpinnerComponent, ErrorStateComponent],
   templateUrl: './projects.component.html',
   styleUrl: './projects.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectsComponent implements OnInit {
-
   private destroyRef = inject(DestroyRef);
   private cdr = inject(ChangeDetectorRef);
   private router = inject(Router);
@@ -46,35 +48,36 @@ export class ProjectsComponent implements OnInit {
   }
 
   private loadProjects(): void {
-    this.projectService.fetchProjects().pipe(
-      takeUntilDestroyed(this.destroyRef)
-    ).subscribe({
-      next: () => {
-        this.cdr.markForCheck();
-      },
-      error: (error) => {
-        this.environmentService.warn('Failed to load projects:', error);
-        this.cdr.markForCheck();
-      }
-    });
+    this.projectService
+      .fetchProjects()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          this.cdr.markForCheck();
+        },
+        error: (error) => {
+          this.environmentService.warn('Failed to load projects:', error);
+          this.cdr.markForCheck();
+        },
+      });
   }
 
   retryLoadProjects(): void {
-    this.projectService.fetchProjects({ forceRefresh: true }).pipe(
-      takeUntilDestroyed(this.destroyRef)
-    ).subscribe({
-      next: () => {
-        this.cdr.markForCheck();
-      },
-      error: (error) => {
-        this.environmentService.warn('Failed to load projects:', error);
-        this.cdr.markForCheck();
-      }
-    });
+    this.projectService
+      .fetchProjects({ forceRefresh: true })
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          this.cdr.markForCheck();
+        },
+        error: (error) => {
+          this.environmentService.warn('Failed to load projects:', error);
+          this.cdr.markForCheck();
+        },
+      });
   }
 
   openProjectDetail(projectId: string): void {
     this.router.navigate(['/projects', projectId]);
   }
-
 }

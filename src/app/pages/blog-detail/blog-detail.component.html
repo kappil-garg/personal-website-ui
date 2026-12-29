@@ -44,9 +44,7 @@
             <span class="category-icon">
               <i [class]="getCategoryIcon(blog()!.category!)"></i>
             </span>
-            <span class="category-name">{{
-              getCategoryLabel(blog()!.category!)
-            }}</span>
+            <span class="category-name">{{ getCategoryLabel(blog()!.category!) }}</span>
           </div>
         }
 
@@ -65,9 +63,7 @@
                 />
               }
               <div class="meta-item meta-author">
-                <span class="meta-text author-name">{{
-                  authorInfo()?.name || "Kapil Garg"
-                }}</span>
+                <span class="meta-text author-name">{{ authorInfo()?.name || 'Kapil Garg' }}</span>
               </div>
             </a>
             <a
@@ -83,16 +79,12 @@
           <div class="meta-items-group">
             <div class="meta-item">
               <i class="fas fa-clock meta-icon"></i>
-              <span class="meta-text"
-                >{{ blog()?.readingTime || 0 }} min read</span
-              >
+              <span class="meta-text">{{ blog()?.readingTime || 0 }} min read</span>
             </div>
             <span class="meta-separator">·</span>
             <div class="meta-item">
               <span class="meta-text">{{
-                blog()?.publishedAt
-                  ? formatDate(blog()!.publishedAt!)
-                  : "Not published"
+                blog()?.publishedAt ? formatDate(blog()!.publishedAt!) : 'Not published'
               }}</span>
             </div>
             <span class="meta-separator">·</span>
@@ -143,8 +135,8 @@
         <div class="author-content">
           <h3 class="author-title">Enjoyed this post?</h3>
           <p class="author-description">
-            Follow me on LinkedIn for more insights on technology, career
-            growth, and software development.
+            Follow me on LinkedIn for more insights on technology, career growth, and software
+            development.
           </p>
           <a
             class="libutton"
@@ -187,13 +179,7 @@
       aria-label="Ask a question about this post"
       [attr.aria-controls]="chatheadOpenReadonly() ? 'chathead-panel' : null"
     >
-      <img
-        [src]="chatheadIconPath"
-        alt=""
-        width="48"
-        height="48"
-        class="chathead-icon"
-      />
+      <img [src]="chatheadIconPath" alt="" width="48" height="48" class="chathead-icon" />
     </button>
     @if (chatheadOpenReadonly()) {
       <div
@@ -215,8 +201,7 @@
         </div>
         <div class="chathead-panel-body">
           <p class="ask-description">
-            Ask a question about this post and get an answer based on its
-            content.
+            Ask a question about this post and get an answer based on its content.
           </p>
           <form
             class="ask-form"
@@ -235,11 +220,7 @@
             <button
               type="submit"
               class="ask-submit-btn"
-              [disabled]="
-                askLoading() ||
-                isAskRateLimited() ||
-                !askQuestionInputReadonly().trim()
-              "
+              [disabled]="askLoading() || isAskRateLimited() || !askQuestionInputReadonly().trim()"
             >
               @if (askLoading()) {
                 <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
@@ -261,10 +242,7 @@
           @if (askAnswer()) {
             <div class="ask-answer">
               <h4 class="ask-answer-title">Answer</h4>
-              <div
-                class="ask-answer-text"
-                [innerHTML]="getAskAnswerHtml()"
-              ></div>
+              <div class="ask-answer-text" [innerHTML]="getAskAnswerHtml()"></div>
             </div>
           }
         </div>

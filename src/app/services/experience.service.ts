@@ -10,9 +10,8 @@ import { EnvironmentService } from '../shared/services/environment.service';
   providedIn: 'root',
 })
 export class ExperienceService {
-  
   private readonly API_BASE_URL = `${environment.apiUrl}/experiences`;
-  
+
   private readonly CACHE_TTL_MS = 10 * 60 * 1000;
   private readonly REQUEST_TIMEOUT_MS = 15 * 1000;
 
@@ -48,10 +47,10 @@ export class ExperienceService {
     this.loadingSignal.set(true);
     return this.http.get<ApiResponse<Experience[]>>(`${this.API_BASE_URL}`).pipe(
       timeout(this.REQUEST_TIMEOUT_MS),
-      map(response => {
+      map((response) => {
         const experiences = response.data || [];
-        const sortedExperiences = experiences.sort((a, b) => 
-          (b.displayOrder ?? 0) - (a.displayOrder ?? 0)
+        const sortedExperiences = experiences.sort(
+          (a, b) => (b.displayOrder ?? 0) - (a.displayOrder ?? 0),
         );
         this.experiencesSignal.set(sortedExperiences);
         this.errorSignal.set(null);
@@ -59,15 +58,21 @@ export class ExperienceService {
         this.lastFetchedAt = Date.now();
         return sortedExperiences;
       }),
-      catchError(error => {
+      catchError((error) => {
         const hasExistingData = this.experiencesSignal().length > 0;
         if (error instanceof TimeoutError) {
-          this.environmentService.warn('Experience request timed out after', this.REQUEST_TIMEOUT_MS, 'ms');
+          this.environmentService.warn(
+            'Experience request timed out after',
+            this.REQUEST_TIMEOUT_MS,
+            'ms',
+          );
         } else {
           this.environmentService.warn('Error fetching experiences:', error);
         }
         if (!hasExistingData) {
-          this.errorSignal.set('Experience data is temporarily unavailable. Please try again later.');
+          this.errorSignal.set(
+            'Experience data is temporarily unavailable. Please try again later.',
+          );
         } else {
           this.errorSignal.set(null);
         }
@@ -75,8 +80,7 @@ export class ExperienceService {
       }),
       finalize(() => {
         this.loadingSignal.set(false);
-      })
+      }),
     );
   }
-
 }

@@ -10,14 +10,13 @@ import { EnvironmentService } from '../shared/services/environment.service';
   providedIn: 'root',
 })
 export class PortfolioService {
-  
   private readonly CACHE_TTL_MS = 10 * 60 * 1000;
   private readonly REQUEST_TIMEOUT_MS = 15 * 1000;
   private readonly API_BASE_URL = `${environment.apiUrl}/portfolio`;
 
   private http = inject(HttpClient);
   private environmentService = inject(EnvironmentService);
-  
+
   // Centralized data management with signals for reactivity
   private loadingSignal = signal<boolean>(false);
   private errorSignal = signal<string | null>(null);
@@ -31,11 +30,11 @@ export class PortfolioService {
     if (shouldUseCache && this.personalInfoSignal()) {
       return of(this.personalInfoSignal()!);
     }
-    
+
     this.loadingSignal.set(true);
     return this.http.get<ApiResponse<PersonalInfo>>(this.API_BASE_URL).pipe(
       timeout(this.REQUEST_TIMEOUT_MS),
-      map(response => {
+      map((response) => {
         const personalInfo = response.data;
         if (personalInfo) {
           this.personalInfoSignal.set(personalInfo);
@@ -46,12 +45,18 @@ export class PortfolioService {
         }
         return null;
       }),
-      catchError(error => {
+      catchError((error) => {
         if (error instanceof TimeoutError) {
-          this.environmentService.warn('Personal info request timed out after', this.REQUEST_TIMEOUT_MS, 'ms');
+          this.environmentService.warn(
+            'Personal info request timed out after',
+            this.REQUEST_TIMEOUT_MS,
+            'ms',
+          );
           if (!this.personalInfoSignal()) {
             this.loadFallbackData();
-            this.errorSignal.set('Request timed out. Please check your connection and try again. Using fallback data.');
+            this.errorSignal.set(
+              'Request timed out. Please check your connection and try again. Using fallback data.',
+            );
           } else {
             this.errorSignal.set(null);
           }
@@ -68,7 +73,7 @@ export class PortfolioService {
       }),
       finalize(() => {
         this.loadingSignal.set(false);
-      })
+      }),
     );
   }
 
@@ -76,9 +81,7 @@ export class PortfolioService {
     const fallbackInfo: PersonalInfo = {
       name: 'Kapil Garg',
       tagline: 'Senior Java Backend Engineer',
-      description: [
-        'Senior Java Backend Engineer with experience in enterprise applications.',
-      ],
+      description: ['Senior Java Backend Engineer with experience in enterprise applications.'],
       profileImage: 'assets/images/profile-pic.png',
     };
     this.personalInfoSignal.set(fallbackInfo);
@@ -90,16 +93,16 @@ export class PortfolioService {
       return of(info);
     }
     return this.loadPersonalInfo().pipe(
-      map(info => {
+      map((info) => {
         if (!info) {
           this.loadFallbackData();
           return this.personalInfoSignal()!;
         }
         return info;
-      })
+      }),
     );
   }
-  
+
   // Signal-based getter for reactive components
   get personalInfo() {
     return this.personalInfoSignal.asReadonly();
@@ -123,5 +126,4 @@ export class PortfolioService {
     }
     return Date.now() - this.lastFetchedAt < this.CACHE_TTL_MS;
   }
-  
 }

@@ -1,6 +1,15 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, WritableSignal, computed, inject, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  WritableSignal,
+  computed,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { CommonModule } from '@angular/common';
+
 import {
   AiChatService,
   PortfolioChatRateLimitError,
@@ -23,13 +32,12 @@ interface ChatMessage {
 @Component({
   selector: 'app-portfolio-chat-widget',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './portfolio-chat-widget.component.html',
   styleUrl: './portfolio-chat-widget.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PortfolioChatWidgetComponent {
-
   readonly owlIconPath = OWL_ICON_PATH;
 
   /** When set, the API scopes retrieval to this project (plus personal info). */
@@ -53,7 +61,7 @@ export class PortfolioChatWidgetComponent {
   ]);
 
   toggleOpen(): void {
-    this.isOpen.update(value => !value);
+    this.isOpen.update((value) => !value);
   }
 
   close(): void {
@@ -87,9 +95,10 @@ export class PortfolioChatWidgetComponent {
       )
       .subscribe({
         next: (response: PortfolioChatResponse | null) => {
-          const reply = response?.reply?.trim()
-            || "Sorry, I couldn't answer that right now. Please try again in a moment.";
-          const sources = response?.sources?.filter(s => s != null) ?? [];
+          const reply =
+            response?.reply?.trim() ||
+            "Sorry, I couldn't answer that right now. Please try again in a moment.";
+          const sources = response?.sources?.filter((s) => s != null) ?? [];
           this.appendMessage({
             role: 'assistant',
             content: reply,
@@ -100,7 +109,11 @@ export class PortfolioChatWidgetComponent {
           if (err instanceof PortfolioChatRateLimitError) {
             this.appendMessage({ role: 'assistant', content: err.message });
             if (err.retryAfterSeconds) {
-              startRateLimitCountdown(err.retryAfterSeconds, this.rateLimitCountdown, this.destroyRef);
+              startRateLimitCountdown(
+                err.retryAfterSeconds,
+                this.rateLimitCountdown,
+                this.destroyRef,
+              );
             }
           } else {
             this.appendMessage({
@@ -130,7 +143,6 @@ export class PortfolioChatWidgetComponent {
   }
 
   private appendMessage(message: ChatMessage): void {
-    this.messages.update(current => [...current, message]);
+    this.messages.update((current) => [...current, message]);
   }
-
 }

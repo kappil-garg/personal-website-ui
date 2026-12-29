@@ -12,7 +12,6 @@ import { EnvironmentService } from '../shared/services/environment.service';
   providedIn: 'root',
 })
 export class BlogService {
-
   private readonly API_BASE_URL = `${environment.apiUrl}/blogs`;
 
   private readonly CACHE_TTL_MS = 5 * 60 * 1000;
@@ -22,7 +21,7 @@ export class BlogService {
 
   private http = inject(HttpClient);
   private environmentService = inject(EnvironmentService);
-  
+
   private blogsSignal = signal<Blog[]>([]);
   private loadingSignal = signal<boolean>(false);
   private errorSignal = signal<string | null>(null);
@@ -39,10 +38,10 @@ export class BlogService {
     this.loadingSignal.set(true);
     return this.http.get<ApiResponse<Blog[]>>(`${this.API_BASE_URL}/published`).pipe(
       timeout(this.REQUEST_TIMEOUT_MS),
-      map(response => {
+      map((response) => {
         const blogs = response.data || [];
-        const uniqueBlogs = blogs.filter((blog, index, self) => 
-          index === self.findIndex(b => b.slug === blog.slug)
+        const uniqueBlogs = blogs.filter(
+          (blog, index, self) => index === self.findIndex((b) => b.slug === blog.slug),
         );
         this.blogsSignal.set(uniqueBlogs);
         this.errorSignal.set(null);
@@ -50,9 +49,13 @@ export class BlogService {
         this.lastFetchedAt = Date.now();
         return uniqueBlogs;
       }),
-      catchError(error => {
+      catchError((error) => {
         if (error instanceof TimeoutError) {
-          this.environmentService.warn('Blogs request timed out after', this.REQUEST_TIMEOUT_MS, 'ms');
+          this.environmentService.warn(
+            'Blogs request timed out after',
+            this.REQUEST_TIMEOUT_MS,
+            'ms',
+          );
           if (this.blogsSignal().length === 0) {
             this.errorSignal.set('Request timed out. Please check your connection and try again.');
           } else {
@@ -70,17 +73,21 @@ export class BlogService {
       }),
       finalize(() => {
         this.loadingSignal.set(false);
-      })
+      }),
     );
   }
 
   getBlogBySlug(slug: string): Observable<BlogDetailResult> {
     return this.http.get<ApiResponse<Blog>>(`${this.API_BASE_URL}/published/${slug}`).pipe(
       timeout(this.REQUEST_TIMEOUT_MS),
-      map(response => ({ blog: response.data, error: null }) as BlogDetailResult),
+      map((response) => ({ blog: response.data, error: null }) as BlogDetailResult),
       catchError((error: HttpErrorResponse | TimeoutError) => {
         if (error instanceof TimeoutError) {
-          this.environmentService.warn('Blog detail request timed out after', this.REQUEST_TIMEOUT_MS, 'ms');
+          this.environmentService.warn(
+            'Blog detail request timed out after',
+            this.REQUEST_TIMEOUT_MS,
+            'ms',
+          );
           return of({ blog: null, error: 'api_error' } as BlogDetailResult);
         }
         if (error instanceof HttpErrorResponse && error.status === 404) {
@@ -89,29 +96,35 @@ export class BlogService {
         }
         this.environmentService.warn('Error fetching blog:', error);
         return of({ blog: null, error: 'api_error' } as BlogDetailResult);
-      })
+      }),
     );
   }
 
   askAboutBlog(slug: string, question: string): Observable<BlogAskResponse | null> {
     return this.http
-      .post<ApiResponse<BlogAskResponse>>(`${this.API_BASE_URL}/published/${slug}/ask`, { question })
+      .post<ApiResponse<BlogAskResponse>>(`${this.API_BASE_URL}/published/${slug}/ask`, {
+        question,
+      })
       .pipe(
         timeout(this.ASK_TIMEOUT_MS),
-        map(response => response.data ?? null),
-        catchError(err => {
+        map((response) => response.data ?? null),
+        catchError((err) => {
           if (err instanceof TimeoutError) {
-            this.environmentService.warn('Blog ask request timed out after', this.ASK_TIMEOUT_MS, 'ms');
+            this.environmentService.warn(
+              'Blog ask request timed out after',
+              this.ASK_TIMEOUT_MS,
+              'ms',
+            );
           } else {
             this.environmentService.warn('Error asking about blog:', err);
           }
           return of(null);
-        })
+        }),
       );
   }
 
   askAboutBlogStream(slug: string, question: string): Observable<string> {
-    return new Observable<string>(observer => {
+    return new Observable<string>((observer) => {
       if (typeof window === 'undefined' || !('EventSource' in window)) {
         observer.error(new Error('Streaming not supported in this environment'));
         return;
@@ -133,7 +146,7 @@ export class BlogService {
           observer.error(new Error('Stream timed out waiting for first chunk'));
         }
       }, this.ASK_STREAM_FIRST_CHUNK_TIMEOUT_MS);
-      eventSource.onmessage = event => {
+      eventSource.onmessage = (event) => {
         if (!hasReceivedData) {
           window.clearTimeout(firstChunkTimeout);
         }
@@ -141,7 +154,7 @@ export class BlogService {
         hasReceivedData = true;
         observer.next(accumulated);
       };
-      eventSource.onerror = err => {
+      eventSource.onerror = (err) => {
         window.clearTimeout(firstChunkTimeout);
         // Distinguish normal close from actual errors using readyState.
         if (eventSource.readyState === EventSource.CLOSED) {
@@ -174,23 +187,25 @@ export class BlogService {
 
   incrementViewCount(blogId: string): Observable<Blog | null> {
     return this.http.post<ApiResponse<Blog>>(`${this.API_BASE_URL}/${blogId}/view`, {}).pipe(
-      map(response => {
+      map((response) => {
         const updatedBlog = response.data;
         if (updatedBlog) {
           this.updateBlogInList(updatedBlog);
         }
         return updatedBlog;
       }),
-      catchError(error => {
+      catchError((error) => {
         this.environmentService.warn('Error incrementing view count:', error);
         return of(null);
-      })
+      }),
     );
   }
 
   private updateBlogInList(updatedBlog: Blog): void {
     const currentBlogs = this.blogsSignal();
-    const index = currentBlogs.findIndex(b => b.id === updatedBlog.id || b.slug === updatedBlog.slug);
+    const index = currentBlogs.findIndex(
+      (b) => b.id === updatedBlog.id || b.slug === updatedBlog.slug,
+    );
     if (index >= 0) {
       const updatedBlogs = [...currentBlogs];
       updatedBlogs[index] = { ...updatedBlogs[index], ...updatedBlog };
@@ -201,18 +216,21 @@ export class BlogService {
   filterBlogs(blogs: Blog[], filters: BlogFilters): Blog[] {
     let filteredBlogs = [...blogs];
     if (filters.category) {
-      filteredBlogs = filteredBlogs.filter(blog => blog.category === filters.category);
+      filteredBlogs = filteredBlogs.filter((blog) => blog.category === filters.category);
     }
     if (filters.search && filters.search.length >= APP_CONSTANTS.BLOG.SEARCH_MIN_LENGTH) {
-      filteredBlogs = filteredBlogs.filter(blog => 
-        StringUtils.contains(blog.title, filters.search!) ||
-        (blog.excerpt && StringUtils.contains(blog.excerpt, filters.search!)) ||
-        StringUtils.contains(blog.content, filters.search!)
+      filteredBlogs = filteredBlogs.filter(
+        (blog) =>
+          StringUtils.contains(blog.title, filters.search!) ||
+          (blog.excerpt && StringUtils.contains(blog.excerpt, filters.search!)) ||
+          StringUtils.contains(blog.content, filters.search!),
       );
     }
     if (filters.sortBy) {
       const sortOrder = filters.sortOrder || APP_CONSTANTS.BLOG.SORT_ORDERS.DESC;
-      filteredBlogs.sort((a, b) => this.compareBlogs(a, b, filters.sortBy as SortOption, sortOrder));
+      filteredBlogs.sort((a, b) =>
+        this.compareBlogs(a, b, filters.sortBy as SortOption, sortOrder),
+      );
     }
     return filteredBlogs;
   }
@@ -235,9 +253,7 @@ export class BlogService {
       default:
         return 0;
     }
-    return sortOrder === APP_CONSTANTS.BLOG.SORT_ORDERS.ASC 
-      ? aValue - bValue 
-      : bValue - aValue;
+    return sortOrder === APP_CONSTANTS.BLOG.SORT_ORDERS.ASC ? aValue - bValue : bValue - aValue;
   }
 
   get blogs() {
@@ -258,7 +274,7 @@ export class BlogService {
 
   addBlogToList(blog: Blog): void {
     const currentBlogs = this.blogsSignal();
-    const index = currentBlogs.findIndex(b => b.id === blog.id || b.slug === blog.slug);
+    const index = currentBlogs.findIndex((b) => b.id === blog.id || b.slug === blog.slug);
     if (index >= 0) {
       const updatedBlogs = [...currentBlogs];
       updatedBlogs[index] = { ...updatedBlogs[index], ...blog };
@@ -279,5 +295,4 @@ export class BlogService {
     }
     return Date.now() - this.lastFetchedAt < this.CACHE_TTL_MS;
   }
-
 }

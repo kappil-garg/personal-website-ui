@@ -14,17 +14,16 @@ import { take } from 'rxjs/operators';
 export function startRateLimitCountdown(
   seconds: number,
   countdownSignal: WritableSignal<number>,
-  destroyRef: DestroyRef
+  destroyRef: DestroyRef,
 ): void {
   if (seconds <= 0) {
     return;
   }
   countdownSignal.set(seconds);
-  interval(1000).pipe(
-    take(seconds),
-    takeUntilDestroyed(destroyRef)
-  ).subscribe({
-    next: () => countdownSignal.update(v => Math.max(0, v - 1)),
-    complete: () => countdownSignal.set(0)
-  });
+  interval(1000)
+    .pipe(take(seconds), takeUntilDestroyed(destroyRef))
+    .subscribe({
+      next: () => countdownSignal.update((v) => Math.max(0, v - 1)),
+      complete: () => countdownSignal.set(0),
+    });
 }

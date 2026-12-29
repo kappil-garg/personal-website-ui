@@ -1,12 +1,11 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-error-state',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './error-state.component.html',
-  styleUrl: './error-state.component.scss'
+  styleUrl: './error-state.component.scss',
 })
 export class ErrorStateComponent {
   @Input() icon = 'fas fa-exclamation-triangle';
