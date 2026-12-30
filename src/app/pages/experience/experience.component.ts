@@ -10,7 +10,6 @@ import {
 
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ExperienceService } from '../../services/experience.service';
-import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner/loading-spinner.component';
 import { ErrorStateComponent } from '../../shared/components/error-state/error-state.component';
 import { SeoService } from '../../shared/services/seo.service';
 import { EnvironmentService } from '../../shared/services/environment.service';
@@ -18,7 +17,7 @@ import { EnvironmentService } from '../../shared/services/environment.service';
 @Component({
   selector: 'app-experience',
   standalone: true,
-  imports: [LoadingSpinnerComponent, ErrorStateComponent],
+  imports: [ErrorStateComponent],
   templateUrl: './experience.component.html',
   styleUrl: './experience.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

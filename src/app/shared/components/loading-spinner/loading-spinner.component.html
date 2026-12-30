@@ -1,8 +1,30 @@
-<div class="loading-container" [class.small]="size === 'small'" [class.large]="size === 'large'">
-  <div class="loading-spinner">
-    <i class="fas fa-spinner fa-spin"></i>
+<div
+  class="loading-container"
+  [class.small]="size === 'small'"
+  [class.large]="size === 'large'"
+  [class.overlay]="overlay"
+  [attr.role]="overlay ? 'status' : null"
+  [attr.aria-live]="overlay ? 'polite' : null"
+  [attr.aria-busy]="overlay ? 'true' : null"
+  [attr.aria-label]="overlay ? (copyVisible && message) || 'Loading' : null"
+>
+  @if (overlay) {
+    <div class="overlay-glow" aria-hidden="true"></div>
+  }
+  <div class="loading-logo" aria-hidden="true">
+    <img [src]="logoSrc" alt="" class="loading-logo-image" />
   </div>
-  @if (message) {
-    <p class="loading-message">{{ message }}</p>
+  @if (overlay) {
+    <div class="loading-copy" [class.is-pending]="!copyVisible" [attr.aria-hidden]="!copyVisible">
+      <p class="loading-message">{{ message }}</p>
+      <p class="loading-quote">{{ quote }}</p>
+    </div>
+  } @else {
+    @if (message) {
+      <p class="loading-message">{{ message }}</p>
+    }
+    @if (quote) {
+      <p class="loading-quote">{{ quote }}</p>
+    }
   }
 </div>

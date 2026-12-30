@@ -13,13 +13,6 @@
 
   <!-- Main Content -->
   <div class="container">
-    <!-- Loading State -->
-    @if (loading()) {
-      <div class="loading-container">
-        <app-loading-spinner message="Loading experience..." size="large"></app-loading-spinner>
-      </div>
-    }
-
     <!-- Error State -->
     @if (!loading() && hasError()) {
       <app-error-state

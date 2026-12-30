@@ -28,3 +28,13 @@
 @if (!isBlogDetailRoute() && !isProjectDetailRoute()) {
   <app-portfolio-chat-widget></app-portfolio-chat-widget>
 }
+
+@if (pageLoading.isOverlayVisible()) {
+  <app-loading-spinner
+    [overlay]="true"
+    size="large"
+    [message]="pageLoading.overlayMessage()"
+    [quote]="pageLoading.overlayQuote()"
+    [copyVisible]="pageLoading.overlayCopyVisible()"
+  ></app-loading-spinner>
+}

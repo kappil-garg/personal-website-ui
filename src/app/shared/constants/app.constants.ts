@@ -6,6 +6,10 @@ export const APP_CONSTANTS = {
     DEBOUNCE_TIME: 300,
   },
 
+  API: {
+    PAGE_DATA_TIMEOUT_MS: 120 * 1000,
+  },
+
   BLOG: {
     DEFAULT_READING_TIME: 0,
     SEARCH_MIN_LENGTH: 2,

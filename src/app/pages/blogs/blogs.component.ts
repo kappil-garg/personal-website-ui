@@ -18,14 +18,13 @@ import { CategoryConfigService } from '../../services/category-config.service';
 import { BlogCategory, BlogFilters } from '../../models/blog.interface';
 import { APP_CONSTANTS, SortOption, SortOrder } from '../../shared/constants/app.constants';
 import { DateUtils } from '../../shared/utils/date.utils';
-import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner/loading-spinner.component';
 import { EnvironmentService } from '../../shared/services/environment.service';
 import { SeoService } from '../../shared/services/seo.service';
 
 @Component({
   selector: 'app-blogs',
   standalone: true,
-  imports: [RouterModule, LoadingSpinnerComponent],
+  imports: [RouterModule],
   templateUrl: './blogs.component.html',
   styleUrl: './blogs.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
