@@ -5,6 +5,7 @@ import { Project } from '../models/project.interface';
 import { ApiResponse } from '../models/api-response.interface';
 import { environment } from '../../environments/environment';
 import { EnvironmentService } from '../shared/services/environment.service';
+import { APP_CONSTANTS } from '../shared/constants/app.constants';
 
 @Injectable({
   providedIn: 'root',
@@ -13,7 +14,7 @@ export class ProjectService {
   private readonly API_BASE_URL = `${environment.apiUrl}/projects`;
 
   private readonly CACHE_TTL_MS = 10 * 60 * 1000;
-  private readonly REQUEST_TIMEOUT_MS = 15 * 1000;
+  private readonly REQUEST_TIMEOUT_MS = APP_CONSTANTS.API.PAGE_DATA_TIMEOUT_MS;
 
   private http = inject(HttpClient);
   private environmentService = inject(EnvironmentService);
@@ -23,6 +24,7 @@ export class ProjectService {
   private errorSignal = signal<string | null>(null);
 
   private hasFetched = false;
+  private hasFetchedDetail = false;
   private lastFetchedAt: number | null = null;
 
   error = this.errorSignal.asReadonly();
@@ -31,6 +33,14 @@ export class ProjectService {
 
   get hasDataLoaded(): boolean {
     return this.hasFetched && this.projectsSignal().length > 0;
+  }
+
+  get hasCompletedFetch(): boolean {
+    return this.hasFetched;
+  }
+
+  get hasCompletedDetailFetch(): boolean {
+    return this.hasFetchedDetail;
   }
 
   private isCacheFresh(): boolean {
@@ -85,12 +95,19 @@ export class ProjectService {
   fetchProjectById(id: string): Observable<Project | null> {
     const cached = this.projectsSignal().find((project) => project.id === id);
     if (cached) {
+      this.hasFetchedDetail = true;
       return of(cached);
     }
     this.loadingSignal.set(true);
     return this.http.get<ApiResponse<Project>>(`${this.API_BASE_URL}/${id}`).pipe(
       timeout(this.REQUEST_TIMEOUT_MS),
-      map((response) => response.data ?? null),
+      map((response) => {
+        const project = response.data ?? null;
+        if (project) {
+          this.hasFetchedDetail = true;
+        }
+        return project;
+      }),
       catchError((error) => {
         if (error instanceof TimeoutError) {
           this.environmentService.warn(

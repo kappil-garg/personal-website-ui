@@ -12,12 +12,6 @@
   </div>
 
   <div class="container">
-    @if (loading()) {
-      <div class="loading-container">
-        <app-loading-spinner message="Loading projects..." size="large"></app-loading-spinner>
-      </div>
-    }
-
     @if (!loading() && hasError()) {
       <app-error-state
         icon="fas fa-exclamation-circle"

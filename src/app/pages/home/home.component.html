@@ -1,7 +1,5 @@
 <section class="section container hero-container">
-  @if (loading()) {
-    <app-loading-spinner></app-loading-spinner>
-  } @else if (error() && !personalInfo()) {
+  @if (error() && !personalInfo()) {
     <app-error-state
       [message]="error() || 'Failed to load personal information'"
       (retry)="retryLoadPersonalInfo()"

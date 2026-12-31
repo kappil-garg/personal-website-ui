@@ -2,13 +2,12 @@ import { Component, computed, inject, OnInit, ChangeDetectionStrategy } from '@a
 
 import { Router } from '@angular/router';
 import { PortfolioService } from '../../services/portfolio.service';
-import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner/loading-spinner.component';
 import { ErrorStateComponent } from '../../shared/components/error-state/error-state.component';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [LoadingSpinnerComponent, ErrorStateComponent],
+  imports: [ErrorStateComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -18,7 +17,6 @@ export class HomeComponent implements OnInit {
   public portfolioService = inject(PortfolioService);
 
   error = computed(() => this.portfolioService.error());
-  loading = computed(() => this.portfolioService.loading());
   personalInfo = computed(() => this.portfolioService.personalInfo());
 
   ngOnInit(): void {

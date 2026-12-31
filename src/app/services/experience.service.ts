@@ -5,6 +5,7 @@ import { Experience } from '../models/experience.interface';
 import { ApiResponse } from '../models/api-response.interface';
 import { environment } from '../../environments/environment';
 import { EnvironmentService } from '../shared/services/environment.service';
+import { APP_CONSTANTS } from '../shared/constants/app.constants';
 
 @Injectable({
   providedIn: 'root',
@@ -13,7 +14,7 @@ export class ExperienceService {
   private readonly API_BASE_URL = `${environment.apiUrl}/experiences`;
 
   private readonly CACHE_TTL_MS = 10 * 60 * 1000;
-  private readonly REQUEST_TIMEOUT_MS = 15 * 1000;
+  private readonly REQUEST_TIMEOUT_MS = APP_CONSTANTS.API.PAGE_DATA_TIMEOUT_MS;
 
   private http = inject(HttpClient);
   private environmentService = inject(EnvironmentService);
@@ -31,6 +32,10 @@ export class ExperienceService {
 
   get hasDataLoaded(): boolean {
     return this.hasFetched && this.experiencesSignal().length > 0;
+  }
+
+  get hasCompletedFetch(): boolean {
+    return this.hasFetched;
   }
 
   private isCacheFresh(): boolean {

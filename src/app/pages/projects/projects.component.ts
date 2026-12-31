@@ -11,7 +11,6 @@ import {
 import { Router, RouterModule } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ProjectService } from '../../services/project.service';
-import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner/loading-spinner.component';
 import { ErrorStateComponent } from '../../shared/components/error-state/error-state.component';
 import { SeoService } from '../../shared/services/seo.service';
 import { EnvironmentService } from '../../shared/services/environment.service';
@@ -19,7 +18,7 @@ import { EnvironmentService } from '../../shared/services/environment.service';
 @Component({
   selector: 'app-projects',
   standalone: true,
-  imports: [RouterModule, LoadingSpinnerComponent, ErrorStateComponent],
+  imports: [RouterModule, ErrorStateComponent],
   templateUrl: './projects.component.html',
   styleUrl: './projects.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

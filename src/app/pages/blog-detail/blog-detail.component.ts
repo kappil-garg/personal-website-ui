@@ -22,7 +22,6 @@ import { CategoryConfigService } from '../../services/category-config.service';
 import { Blog } from '../../models/blog.interface';
 import { DateUtils } from '../../shared/utils/date.utils';
 import { startRateLimitCountdown } from '../../shared/utils/rate-limit-countdown.util';
-import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner/loading-spinner.component';
 import { ErrorStateComponent } from '../../shared/components/error-state/error-state.component';
 import { SeoService } from '../../shared/services/seo.service';
 import { PortfolioService } from '../../services/portfolio.service';
@@ -34,7 +33,7 @@ const CHATHEAD_ICON = 'assets/icons/blogs-q-a.png';
 @Component({
   selector: 'app-blog-detail',
   standalone: true,
-  imports: [RouterModule, LoadingSpinnerComponent, ErrorStateComponent],
+  imports: [RouterModule, ErrorStateComponent],
   templateUrl: './blog-detail.component.html',
   styleUrl: './blog-detail.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

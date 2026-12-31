@@ -3,6 +3,7 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Observable, catchError, map, of, timeout, TimeoutError, throwError } from 'rxjs';
 import { EnvironmentService } from '../shared/services/environment.service';
 import { ApiResponse } from '../models/api-response.interface';
+import { APP_CONSTANTS } from '../shared/constants/app.constants';
 
 export interface PortfolioChatSource {
   type: string;
@@ -37,7 +38,7 @@ export class PortfolioChatRateLimitError extends Error {
   providedIn: 'root',
 })
 export class AiChatService {
-  private readonly REQUEST_TIMEOUT_MS = 45_000;
+  private readonly REQUEST_TIMEOUT_MS = APP_CONSTANTS.API.PAGE_DATA_TIMEOUT_MS;
 
   private readonly http = inject(HttpClient);
   private readonly environmentService = inject(EnvironmentService);

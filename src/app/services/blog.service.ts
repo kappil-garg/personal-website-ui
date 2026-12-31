@@ -15,8 +15,8 @@ export class BlogService {
   private readonly API_BASE_URL = `${environment.apiUrl}/blogs`;
 
   private readonly CACHE_TTL_MS = 5 * 60 * 1000;
-  private readonly REQUEST_TIMEOUT_MS = 15 * 1000;
-  private readonly ASK_TIMEOUT_MS = 45 * 1000;
+  private readonly REQUEST_TIMEOUT_MS = APP_CONSTANTS.API.PAGE_DATA_TIMEOUT_MS;
+  private readonly ASK_TIMEOUT_MS = APP_CONSTANTS.API.PAGE_DATA_TIMEOUT_MS;
   private readonly ASK_STREAM_FIRST_CHUNK_TIMEOUT_MS = 20 * 1000;
 
   private http = inject(HttpClient);
@@ -27,6 +27,7 @@ export class BlogService {
   private errorSignal = signal<string | null>(null);
 
   private hasFetched = false;
+  private hasFetchedDetail = false;
   private lastFetchedAt: number | null = null;
 
   fetchBlogs(options: { forceRefresh?: boolean } = {}): Observable<Blog[]> {
@@ -78,9 +79,13 @@ export class BlogService {
   }
 
   getBlogBySlug(slug: string): Observable<BlogDetailResult> {
+    this.loadingSignal.set(true);
     return this.http.get<ApiResponse<Blog>>(`${this.API_BASE_URL}/published/${slug}`).pipe(
       timeout(this.REQUEST_TIMEOUT_MS),
-      map((response) => ({ blog: response.data, error: null }) as BlogDetailResult),
+      map((response) => {
+        this.hasFetchedDetail = true;
+        return { blog: response.data, error: null } as BlogDetailResult;
+      }),
       catchError((error: HttpErrorResponse | TimeoutError) => {
         if (error instanceof TimeoutError) {
           this.environmentService.warn(
@@ -92,10 +97,14 @@ export class BlogService {
         }
         if (error instanceof HttpErrorResponse && error.status === 404) {
           this.environmentService.warn('Blog not found:', slug);
+          this.hasFetchedDetail = true;
           return of({ blog: null, error: 'not_found' } as BlogDetailResult);
         }
         this.environmentService.warn('Error fetching blog:', error);
         return of({ blog: null, error: 'api_error' } as BlogDetailResult);
+      }),
+      finalize(() => {
+        this.loadingSignal.set(false);
       }),
     );
   }
@@ -270,6 +279,10 @@ export class BlogService {
 
   get hasFullListLoaded(): boolean {
     return this.hasFetched;
+  }
+
+  get hasCompletedDetailFetch(): boolean {
+    return this.hasFetchedDetail;
   }
 
   addBlogToList(blog: Blog): void {

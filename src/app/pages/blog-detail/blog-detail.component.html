@@ -1,9 +1,4 @@
 <section class="blog-detail-section section">
-  <!-- Loading State -->
-  @if (loading()) {
-    <app-loading-spinner message="Loading blog post..." />
-  }
-
   <!-- Error State -->
   @if (error()) {
     <div class="error-state-wrapper">

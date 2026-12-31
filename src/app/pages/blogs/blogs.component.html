@@ -95,11 +95,6 @@
 
       <!-- Main Content Area -->
       <main class="blogs-main">
-        <!-- Loading State -->
-        @if (loading()) {
-          <app-loading-spinner message="Loading blogs..." />
-        }
-
         <!-- Empty/Error State -->
         @if (!loading() && filteredBlogs().length === 0) {
           <div class="empty-state">

@@ -1,8 +1,4 @@
 <section class="project-detail-section section">
-  @if (loading()) {
-    <app-loading-spinner message="Loading project details..." />
-  }
-
   @if (error()) {
     <div class="error-state-wrapper">
       <app-error-state
