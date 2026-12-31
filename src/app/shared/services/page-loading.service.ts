@@ -4,6 +4,7 @@ import {
   NavigationCancel,
   NavigationEnd,
   NavigationError,
+  NavigationSkipped,
   NavigationStart,
   Router,
 } from '@angular/router';
@@ -44,6 +45,7 @@ export class PageLoadingService {
 
   private delayTimer: ReturnType<typeof setTimeout> | null = null;
   private lastQuoteIndex = -1;
+  private activeNavigationId: number | null = null;
 
   readonly isOverlayVisible = computed(
     () => this.isNavigatingSignal() || this.isCurrentPageDataPending(),
@@ -75,35 +77,38 @@ export class PageLoadingService {
             event instanceof NavigationStart ||
             event instanceof NavigationEnd ||
             event instanceof NavigationCancel ||
-            event instanceof NavigationError,
+            event instanceof NavigationError ||
+            event instanceof NavigationSkipped,
         ),
       )
       .subscribe((event) => {
         if (event instanceof NavigationStart) {
+          this.activeNavigationId = event.id;
           this.isNavigatingSignal.set(true);
           this.currentPathSignal.set(this.normalizePath(event.url));
           return;
         }
-
+        if (this.activeNavigationId !== null && event.id !== this.activeNavigationId) {
+          return;
+        }
+        this.activeNavigationId = null;
         this.isNavigatingSignal.set(false);
         if (event instanceof NavigationEnd) {
           this.currentPathSignal.set(this.normalizePath(event.urlAfterRedirects || event.url));
+          return;
         }
+        this.currentPathSignal.set(this.normalizePath(this.router.url));
       });
-
     effect(() => {
       const visible = this.isOverlayVisible();
-
       if (!visible) {
         this.clearDelayTimer();
         this.showDelayedCopySignal.set(false);
         return;
       }
-
       if (!this.isBrowser || this.delayTimer || this.showDelayedCopySignal()) {
         return;
       }
-
       this.pickQuote();
       this.delayTimer = setTimeout(() => {
         this.showDelayedCopySignal.set(true);
@@ -176,12 +181,10 @@ export class PageLoadingService {
       this.selectedQuoteSignal.set(this.PATIENCE_QUOTES[0]);
       return;
     }
-
     let index = Math.floor(Math.random() * this.PATIENCE_QUOTES.length);
     if (index === this.lastQuoteIndex) {
       index = (index + 1) % this.PATIENCE_QUOTES.length;
     }
-
     this.lastQuoteIndex = index;
     this.selectedQuoteSignal.set(this.PATIENCE_QUOTES[index]);
   }
